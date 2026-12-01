@@ -569,7 +569,11 @@ Run only the tests that failed in the last run (default: `false`)
 - **命令行终端:** `--sequence.seed <seed>`
 - **配置:** [sequence.seed](/config/sequence#sequence-seed)
 
+<<<<<<< HEAD
 设置随机化种子。如果 --sequence.shuffle（随机序列）是 `false`，则此选项无效。更多信息请参阅 ["随机种子"](https://en.wikipedia.org/wiki/Random_seed)。
+=======
+Deprecated alias of `--seed`
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ### sequence.hooks
 
@@ -584,6 +588,19 @@ Run only the tests that failed in the last run (default: `false`)
 - **配置:** [sequence.setupFiles](/config/sequence#sequence-setupfiles)
 
 更改设置文件的执行顺序。可接受的值有 "list" 和 "parallel"。如果设置为"list"，将按照定义的顺序运行设置文件。如果设置为 "parallel"，将并行运行设置文件（默认值：`"list"`）
+
+### seed
+
+- **CLI:** `--seed <seed>`
+- **Config:** [seed](/config/seed)
+
+Seed for the order of shuffled files and tests, and for `context.random`. Accepts any string. `random` generates a new seed (default: a new random seed on every run)
+
+### replaySeed
+
+- **CLI:** `--replaySeed <seed>`
+
+Runs the selected tests 1 time with this seed of `context.random`. Vitest prints the seed of a failed test
 
 ### inspect
 
@@ -613,8 +630,13 @@ Run only the tests that failed in the last run (default: `false`)
 
 ### bail
 
+<<<<<<< HEAD
 - **命令行终端:** `--bail <number>`
 - **配置:** [bail](/config/bail)
+=======
+- **CLI:** `--bail [number]`
+- **Config:** [bail](/config/bail)
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 当指定数量的测试失败时停止测试执行（默认值：`0`）
 

@@ -95,9 +95,13 @@ describe.concurrent('suite', () => {
 
 了解更多信息 [API 索引](/api/test#test-concurrent)
 
+<<<<<<< HEAD
 ::: warning
 在异步并发测试中使用快照时，由于 JavaScript 的限制，你需要使用 [测试环境](/guide/test-context) 中的 `expect` 来确保检测到正确的测试。
 :::
+=======
+The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` and hooks from the test context.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ## 快照 {#snapshot}
 

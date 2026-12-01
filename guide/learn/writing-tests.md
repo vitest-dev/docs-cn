@@ -190,7 +190,11 @@ test.for([
 })
 ```
 
+<<<<<<< HEAD
 测试函数的第二个参数是 [测试上下文](/guide/test-context)，它让你可以访问 fixtures、每个测试的 `expect` 和其他工具函数。[`test.concurrent`](/api/test#concurrent) 适用于并发测试，因为并发测试会并行运行，而全局的 `expect` 无法可靠地将快照与正确的测试关联起来。上下文作用域的 `expect` 正好解决了这个问题：
+=======
+The second argument to the test function is the [Test Context](/guide/test-context), which gives you access to fixtures, per-test `expect`, and other utilities. For example, with [`test.concurrent`](/api/test#concurrent):
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ```js
 test.concurrent.for([
@@ -236,6 +240,10 @@ test('no import needed', () => {
 
 ## 运行测试 {#running-tests}
 
+<<<<<<< HEAD
 Vitest 默认使用 [子进程](/config/pool) **并行** 运行所有测试文件。每个测试文件都在其独立的上下文中运行，因此你的测试文件不会彼此共享状态。这可以防止不同文件中的测试意外相互干扰。
+=======
+Vitest runs all test files **in parallel** by default, using [child processes](/config/pool). Each test file runs in its own isolated context, so your test files don't share state with each other. This prevents tests in different files from accidentally interfering. Browser Mode is an exception: browser storage such as cookies and `localStorage` can be shared between test files (see [`contextOptions`](/config/browser/playwright#contextoptions)).
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 同一个文件内的测试默认按顺序运行。由于同一文件中的测试往往共享初始化代码，这种按顺序执行通常是合理的。如果你的测试是真正独立的，你可以选择使用 [`test.concurrent`](/api/test#concurrent) 并发运行它们以加快速度。有关控制测试执行的更多详情，请参阅 [并行性](/guide/parallelism) 指南。

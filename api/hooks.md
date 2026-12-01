@@ -83,7 +83,7 @@ afterEach(async () => {
 
 ```ts
 function beforeAll(
-  body: (context: ModuleContext) => unknown,
+  body: (context: ModuleContext, task: RunnerTestSuite | RunnerTestFile) => unknown,
   timeout?: number,
 ): void
 ```
@@ -91,7 +91,24 @@ function beforeAll(
 注册一个回调函数，在当前测试套件中所有测试开始运行前调用一次。
 如果该函数返回 Promise，Vitest 会等待 Promise 解决后再运行测试。
 
+<<<<<<< HEAD
 你可以选择配置超时时间（单位毫秒），用于指定终止前的最长等待时间。默认为 10 秒，可通过 [`hookTimeout`](/config/hooktimeout) 全局配置。
+=======
+The second argument, `task`, is the current suite, or the file if the hook is at the top level of the file:
+
+```ts
+import { beforeAll, describe } from 'vitest'
+
+describe('checkout', () => {
+  beforeAll(async ({}, task) => {
+    // 'src/orders.test.ts > checkout'
+    await seedDatabase(task.fullName)
+  })
+})
+```
+
+Optionally, you can provide a timeout (in milliseconds) for specifying how long to wait before terminating. The default is 10 seconds, and can be configured globally with [`hookTimeout`](/config/hooktimeout).
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ```ts
 import { beforeAll } from 'vitest'
@@ -123,7 +140,7 @@ beforeAll(async () => {
 
 ```ts
 function afterAll(
-  body: (context: ModuleContext) => unknown,
+  body: (context: ModuleContext, task: RunnerTestSuite | RunnerTestFile) => unknown,
   timeout?: number,
 ): void
 ```
@@ -131,7 +148,13 @@ function afterAll(
 注册一个回调函数，在当前测试套件中所有测试运行完毕后调用一次。
 如果该函数返回 Promise，Vitest 会等待 Promise 解决后再继续。
 
+<<<<<<< HEAD
 你可以选择配置超时时间（毫秒），用于指定终止前的最长等待时间。默认为 10 秒，可通过 [`hookTimeout`](/config/hooktimeout) 全局配置。
+=======
+The second argument, `task`, is the current suite, or the file if the hook is at the top level of the file.
+
+Optionally, you can provide a timeout (in milliseconds) for specifying how long to wait before terminating. The default is 10 seconds, and can be configured globally with [`hookTimeout`](/config/hooktimeout).
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ```ts
 import { afterAll } from 'vitest'
@@ -263,12 +286,17 @@ function aroundAll(
   body: (
     runSuite: () => Promise<void>,
     context: ModuleContext,
+    task: RunnerTestSuite | RunnerTestFile,
   ) => Promise<void>,
   timeout?: number,
 ): void
 ```
 
+<<<<<<< HEAD
 注册一个回调函数，包裹当前测试套件中的所有测试。回调接收一个 `runSuite` 函数，**必须** 调用它来运行测试套件。
+=======
+Register a callback function that wraps around all tests within the current suite. The callback receives a `runSuite` function that **must** be called to run the suite's tests. The third argument, `task`, is the current suite, or the file if the hook is at the top level of the file.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 `runSuite()` 函数会运行测试套件中的所有测试，包括 `beforeAll`/`afterAll`/`beforeEach`/`afterEach` `钩子、aroundEach` 钩子以及 fixtures。
 
@@ -366,6 +394,8 @@ describe('nested', () => {
 
 Vitest 提供了一些可在 _测试执行期间_ 调用的钩子，用于在测试完成后清理状态。
 
+The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `onTestFinished` and `onTestFailed` from the test context.
+
 ::: warning
 在测试体外调用这些钩子会报错。
 :::
@@ -384,6 +414,7 @@ test('performs a query', () => {
 })
 ```
 
+<<<<<<< HEAD
 ::: warning
 如果并发运行测试，应始终使用测试上下文中的 `onTestFinished` Vitest 不会在全局钩子中追踪并发测试：
 
@@ -400,6 +431,9 @@ test.concurrent('performs a query', ({ onTestFinished }) => {
 :::
 
 适用于该钩子封装可复用逻辑时：
+=======
+This hook is particularly useful when creating reusable logic:
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ```ts
 // 可以放在单独的文件中
@@ -457,6 +491,7 @@ test('performs a query', () => {
   db.query('SELECT * FROM users')
 })
 ```
+<<<<<<< HEAD
 
 ::: warning
 如果并发运行测试，应始终使用测试上下文中的 `onTestFailed`，因为 Vitest 不会在全局钩子中追踪并发测试：
@@ -474,3 +509,5 @@ test.concurrent('performs a query', ({ onTestFailed }) => {
 ```
 
 :::
+=======
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc

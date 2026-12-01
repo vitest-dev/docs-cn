@@ -157,7 +157,13 @@ Vitest 支持 Node 的 [磁盘编译缓存](https://nodejs.org/api/cli.html#node
 NODE_COMPILE_CACHE=node_modules/.cache/node-compile-cache vitest
 ```
 
+<<<<<<< HEAD
 首次使用空目录时，序列化已编译模块会产生额外开销。因此，只有缓存目录能在多次运行之间保留，启用编译缓存才有收益。这适用于本地运行，也适用于会缓存该目录的 CI 流水线。设置 `NODE_DISABLE_COMPILE_CACHE=1` 可完全禁用编译缓存，其优先级高于 `NODE_COMPILE_CACHE`。
+=======
+The first run with an empty directory pays for serializing the compiled modules, so set `NODE_COMPILE_CACHE` only when the directory survives between runs: local runs, or CI pipelines that cache the directory. `NODE_DISABLE_COMPILE_CACHE=1` disables the cache entirely, taking precedence over `NODE_COMPILE_CACHE`.
+
+On Linux, if you do not set `NODE_COMPILE_CACHE`, Vitest turns on a temporary compile cache for isolated `forks` workers when a project runs at least 10 times as many test files as [`maxWorkers`](/config/maxworkers). Each test file runs in a new process, so later processes reuse the code that earlier processes compiled. Vitest deletes this cache when it exits. Set `NODE_DISABLE_COMPILE_CACHE=1` to turn it off. On macOS and Windows, writing many small cache files can make a run slower, so Vitest does not do this there.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 请注意，启用 `v8` 覆盖率 provider 后，Vitest 会自动禁用 worker 中的编译缓存。这是因为 V8 序列化缓存脚本时不会保留精确覆盖率所需的源码位置信息。
 
@@ -205,7 +211,15 @@ vitest run --reporter=blob --shard=3/3 # 3rd machine
 vitest run --merge-reports
 ```
 
+<<<<<<< HEAD
 在多个环境中运行相同的分片时，设置 `VITEST_BLOB_LABEL` 环境变量，以便合并的报告可以区分显示：
+=======
+::: tip
+If you do not set a seed, each shard generates its own seed. To use one seed in all shards, give each shard the same [`--seed`](/config/seed#seeds-in-ci), for example the commit hash.
+:::
+
+When running the same shards across multiple environments, set the `VITEST_BLOB_LABEL` environment variable so merged reports can display them separately:
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ```sh
 VITEST_BLOB_LABEL=linux vitest run --reporter=blob --shard=1/3

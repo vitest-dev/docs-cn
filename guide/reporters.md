@@ -355,7 +355,11 @@ export default defineConfig({
 
 ### JUnit 报告器 {#junit-reporter}
 
+<<<<<<< HEAD
 以 JUnit XML 格式输出测试结果报告。报告默认写入 `.vitest/junit/output.xml`。如果要更改输出位置，请使用 [`outputFile`](/config/outputfile) 配置项或报告器自身的 `outputFile` 选项。如果要改为输出到终端，请启用报告器的 [`stdout`](#reporter-output) 选项。
+=======
+Outputs a report of the test results in JUnit XML format. A test that failed with [seeds](/guide/seeded-tests#seeds-in-reports) also has the seeds and a replay command. By default it is written to `.vitest/junit/output.xml`. To write it elsewhere, use the [`outputFile`](/config/outputfile) configuration option or the reporter's own `outputFile` option. To print it to the terminal instead, set the reporter's [`stdout`](#reporter-output) option.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 :::code-group
 
@@ -464,9 +468,13 @@ export default defineConfig({
 
 输出的 XML 包含嵌套的 `testsuites` 和 `testcase` 标记。你可以使用环境变量 `VITEST_JUNIT_SUITE_NAME` 和 `VITEST_JUNIT_CLASSNAME` 分别配置它们的名称和类名属性。
 
+<<<<<<< HEAD
 ### JSON 报告器 {#json-reporter}
 
 以兼容 Jest `--json` 选项的 JSON 格式生成测试结果报告。报告默认写入 `.vitest/json/output.json`。如果要更改输出位置，请使用 [`outputFile`](/config/outputfile) 配置项或报告器自身的 `outputFile` 选项。如果要改为输出到终端，请启用报告器的 [`stdout`](#reporter-output) 选项。
+=======
+Generates a report of the test results in a JSON format compatible with Jest's `--json` option. A test that failed with [seeds](/guide/seeded-tests#seeds-in-reports) also has `failedSeeds`. By default it is written to `.vitest/json/output.json`. To write it elsewhere, use the [`outputFile`](/config/outputfile) configuration option or the reporter's own `outputFile` option. To print it to the terminal instead, set the reporter's [`stdout`](#reporter-output) option.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 :::code-group
 
@@ -570,7 +578,11 @@ export default defineConfig({
 
 ### TAP 报告器 {#tap-reporter}
 
+<<<<<<< HEAD
 按照 [Test Anything Protocol](https://testanything.org/) (TAP)输出报告。
+=======
+Outputs a report following [Test Anything Protocol](https://testanything.org/) (TAP). A test that failed with [seeds](/guide/seeded-tests#seeds-in-reports) also has comments with the seeds and a replay command.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 :::code-group
 
@@ -704,7 +716,11 @@ export default defineConfig({
 })
 ```
 
+<<<<<<< HEAD
 GitHub Actions 报告器会自动生成一个 [任务摘要](https://github.blog/news-insights/product-news/supercharging-github-actions-with-job-summaries/)，其中包含你的测试结果概览。该摘要包括测试文件和测试用例的统计数据，并突出显示需要重试的测试。
+=======
+The GitHub Actions reporter automatically generates a [Job Summary](https://github.blog/news-insights/product-news/supercharging-github-actions-with-job-summaries/) with an overview of your test results. The summary includes test file and test case statistics and the run seed, highlights flaky tests that required retries, and lists the replay commands of tests that failed with [seeds](/guide/seeded-tests#seeds-in-reports).
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 <img alt="GitHub Actions 任务摘要" img-dark src="/github-actions-job-summary-dark.png">
 <img alt="GitHub Actions 任务摘要" img-light src="/github-actions-job-summary-light.png">

@@ -148,7 +148,15 @@ Vitest UI 和 HTML 报告都支持显示覆盖率结果。配置和使用方法�
 
 启用 [`browser.traceView`](/guide/browser/trace-view) 后，Vitest UI 可以回放已录制的浏览器交互。Vitest UI 会实时显示在测试运行时追踪记录，HTML 报告会保存这些记录供之后查看。
 
+<<<<<<< HEAD
 ## 模块图 {#module-graph}
+=======
+## Seeds
+
+The dashboard shows the run seed. The report of a test that failed with [seeds](/guide/seeded-tests) shows the seed details below each error, and a button that copies the replay command. The trace view shows the seed of the selected attempt. The Live UI and HTML reports show the same seeds as the terminal.
+
+## Module Graph
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 模块图选项卡显示所选测试文件的模块图。
 

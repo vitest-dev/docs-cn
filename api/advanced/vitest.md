@@ -78,6 +78,11 @@ interface CachedTestFileResult {
    * It is not set if the failure happened outside of tests, for example in a hook or during collection.
    */
   failedTests?: string[]
+  /**
+   * The seed of the run that recorded the failure. `--last-failed` runs with this seed.
+   * It is set only if the file has a known failure.
+   */
+  seed?: string
 }
 ```
 
@@ -599,10 +604,16 @@ function disableCoverage(): void
 ## getSeed <Version>4.0.0</Version> {#getseed}
 
 ```ts
-function getSeed(): number | null
+function getSeed(): string
 ```
 
+<<<<<<< HEAD
 如果测试以随机顺序运行，则返回种子值。
+=======
+Returns the seed of the run: the value of the [`seed`](/config/seed) option as a string, or the random seed that Vitest generated for this run.
+
+Before Vitest 5.2, it returned a number, and `null` if the tests did not run in a random order.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ## experimental_parseSpecification <Version type="experimental">4.0.0</Version> <Experimental /> {#parsespecification}
 

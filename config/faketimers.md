@@ -47,6 +47,15 @@ An array of global methods and APIs to exclude from fake timers. Vitest always e
 
 调用 [`vi.runAllTimers()`](/api/vi#vi-runalltimers) 时将运行的最大计时器数量。
 
+## fakeTimers.tickMode <Version>5.2.0</Version> {#faketimers-tickmode}
+
+- **Type:** `'manual' | 'nextTimerAsync' | 'interval'`
+- **Default:** `'manual'` (`'interval'` when `shouldAdvanceTime` is `true`)
+
+The [tick mode](/guide/mocking/timers#tick-modes) that fake timers start in. It is the same as calling [`vi.setTimerTickMode()`](/api/vi#vi-settimertickmode) right after [`vi.useFakeTimers()`](/api/vi#vi-usefaketimers). The `interval` mode advances timers by [`advanceTimeDelta`](#faketimers-advancetimedelta) milliseconds.
+
+When this option is set, `shouldAdvanceTime` is ignored.
+
 ## fakeTimers.shouldAdvanceTime
 
 - **类型:** `boolean`
@@ -59,7 +68,11 @@ An array of global methods and APIs to exclude from fake timers. Vitest always e
 - **类型:** `number`
 - **默认值:** `20`
 
+<<<<<<< HEAD
 仅在使用 `shouldAdvanceTime: true` 时相关。真实系统时间每变化 advanceTimeDelta 毫秒，模拟时间就会递增 advanceTimeDelta 毫秒。
+=======
+Relevant only when using with `shouldAdvanceTime: true` or `tickMode: 'interval'`. increment mocked time by advanceTimeDelta ms every advanceTimeDelta ms change in the real system time.
+>>>>>>> c93d21876ee2abfbdcbaaf7d7af5a9fca55aa1fc
 
 ## fakeTimers.shouldClearNativeTimers
 
