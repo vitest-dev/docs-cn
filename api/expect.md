@@ -1962,10 +1962,13 @@ test('all assertions are called', async () => {
 })
 ```
 
+<<<<<<< HEAD
 ::: warning
 在使用异步并发测试时，必须使用本地 [Test Context](/guide/test-context.md) 中的 `expect` 来确保正确的测试被检测到。
 :::
 
+=======
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 ## expect.hasAssertions
 
 - **类型:** `() => void`

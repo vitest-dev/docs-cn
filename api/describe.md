@@ -230,7 +230,11 @@ describe.only.concurrent(/* ... */) // 或 describe.concurrent.only(/* ... */)
 describe.todo.concurrent(/* ... */) // 或 describe.concurrent.todo(/* ... */)
 ```
 
+<<<<<<< HEAD
 在运行并发测试时，快照和断言必须使用本地 [测试上下文](/guide/test-context) 中的 `expect`，以确保能正确识别对应的测试用例。
+=======
+The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` and hooks from the test context.
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 ```ts
 describe.concurrent('suite', () => {
@@ -270,7 +274,11 @@ describe.shuffle('suite', () => {
     test('in order 5.2', async () => { /* ... */ })
   })
 })
+<<<<<<< HEAD
 // 顺序取决于配置中的 `sequence.seed` 选项（默认为 `Date.now()`）
+=======
+// the order depends on the `seed` option (a new random seed on every run by default)
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 ```
 
 `.skip`, `.only`, and `.todo` works with random suites.

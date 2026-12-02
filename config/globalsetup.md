@@ -67,7 +67,13 @@ declare module 'vitest' {
 如果你需要在与测试相同的线程中执行代码，请使用 [`setupFiles`](/config/setupfiles)，但请注意它会在每个测试文件之前运行。
 :::
 
+<<<<<<< HEAD
 ## 处理测试重新运行 {#handling-test-reruns}
+=======
+To make reproducible random values, use [`project.createRandom`](/api/advanced/test-project#createrandom). It depends on the [`seed`](/config/seed) option, so a run with the same seed gives the same values.
+
+## Handling Test Reruns
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 你可以定义一个自定义回调函数，在 `Vitest` 重新运行测试时调用。测试运行器会等待它完成后再执行测试。注意，你不能解构 `project`，例如 `{ onTestsRerun }`，因为它依赖于上下文。
 

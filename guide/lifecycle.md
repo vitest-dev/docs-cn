@@ -319,9 +319,14 @@ describe('outer', () => {
 
 使用 `test.concurrent` 或 [`sequence.concurrent`](/config/sequence#sequence-concurrent) 时：
 
+<<<<<<< HEAD
 - 同一文件内的测试可并行运行
 - 每个并发测试仍会各自执行 `beforeEach` 和 `afterEach` 钩子
 - 并发快照须使用 [测试上下文](/guide/test-context)：`test.concurrent('name', async ({ expect }) => {})`
+=======
+- Tests within the same file can run in parallel
+- Each concurrent test still runs its own `beforeEach` and `afterEach` hooks
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 ### 6. 报告阶段 {#_6-reporting-phase}
 

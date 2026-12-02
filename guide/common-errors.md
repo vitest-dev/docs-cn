@@ -268,21 +268,29 @@ export default defineConfig({
 })
 ```
 
+<<<<<<< HEAD
 你也可以使用 Vite 的 [`ssr.resolve.noExternal`](https://vite.dev/config/ssr-options#ssr-resolve-noexternal) 达到相同目的。适用于当依赖在 SSR 构建中也需要由 Vite 打包时，Vitest 将 `ssr.resolve.noExternal` 合并到 [`server.deps.inline`](/config/server#server-deps-inline) 中：
+=======
+You can also use Vite's [`ssr.noExternal`](https://vite.dev/config/ssr-options#ssr-noexternal) for the same purpose. Vitest merges `ssr.noExternal` into [`server.deps.inline`](/config/server#server-deps-inline), so this is useful when the dependency also needs to be bundled by Vite in SSR builds:
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 ```ts [vitest.config.js]
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   ssr: {
-    resolve: {
-      noExternal: ['wrapper-package', 'broken-package'],
-    },
+    noExternal: ['wrapper-package', 'broken-package'],
   },
 })
 ```
 
+<<<<<<< HEAD
 ## 不完全支持 CommonJS 源码 {#commonjs-source-code-is-not-fully-supported}
+=======
+However, Vitest matches these patterns against the full file path of each module, not the package name as Vite does. So an anchored regular expression like `/^@scope\/pkg/` never matches in Vitest. A plain string like `'pkg'` also matches every package whose name starts with it, such as `pkg-utils`.
+
+## CommonJS source code is not fully supported
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 Vitest 优先使用 ESM。默认情况下，源文件会在 Vite 的 [模块运行器](/config/experimental#experimental-vitemodulerunner) 中运行。该运行器为兼容性提供了 `require`、`module` 和 `exports` 等 CommonJS 变量，但无法完全复现 Node.js 的 CommonJS 语义。
 

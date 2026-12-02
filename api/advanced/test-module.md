@@ -154,7 +154,11 @@ interface ImportDuration {
 function logs(): ReadonlyArray<UserConsoleLog>
 ```
 
+<<<<<<< HEAD
 测试收集期间在模块顶层记录的 console 日志。例如：
+=======
+Console logs ([`UserConsoleLog`](/api/advanced/test-case#logs)) recorded on top level of the module during test collection. For example:
+>>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 ```ts
 console.log('included') // [!code highlight]
