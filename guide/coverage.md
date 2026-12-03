@@ -124,11 +124,11 @@ globalThis.__VITEST_COVERAGE__[filename] = coverage // [!code ++]
 <div style="display: flex; flex-direction: column; align-items: center; padding: 2rem 0; max-width: 20rem;">
   <Box>测试文件</Box>
   <ArrowDown />
-  <Box>使用 Javascript 进行预插桩</Box>
+  <Box>使用 JavaScript 进行预插桩</Box>
   <ArrowDown />
   <Box>运行文件</Box>
   <ArrowDown />
-  <Box>从 Javascript 作用域收集覆盖率结果</Box>
+  <Box>从 JavaScript 作用域收集覆盖率结果</Box>
   <ArrowDown />
   <Box>将覆盖率结果映射到源文件</Box>
   <ArrowDown />

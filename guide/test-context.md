@@ -38,19 +38,9 @@ it('math is easy', ({ expect }) => {
 })
 ```
 
-此 API 对于同时运行快照测试非常有用，因为全局 Expect 无法跟踪它们:
+<!-- TODO: translation -->
 
-```ts
-import { it } from 'vitest'
-
-it.concurrent('math is easy', ({ expect }) => {
-  expect(2 + 2).toMatchInlineSnapshot()
-})
-
-it.concurrent('math is hard', ({ expect }) => {
-  expect(2 * 2).toMatchInlineSnapshot()
-})
-```
+See [Concurrent Tests](#concurrent-tests) for when to use it instead of the global `expect`.
 
 ### `skip`
 
@@ -111,6 +101,10 @@ test('annotations API', async ({ annotate }) => {
 - 代码中调用了 [`vitest.cancelCurrentRun`](/api/advanced/vitest#cancelcurrentrun) 方法
 - 当并行测试中的其他用例失败，并且启用了 [`bail`](/config/bail) 参数时
 
+<!-- TODO: translation -->
+
+Every [retry](/config/retry) and [repeat](/config/repeats) of a test gets a new signal.
+
 ```ts
 it('stop request when test times out', async ({ signal }) => {
   await fetch('/resource', { signal })
@@ -140,13 +134,61 @@ test('compare parsers', async ({ bench }) => {
 
 有关对比、基线和断言匹配器的完整说明，请参阅 [基线测试指南](/guide/benchmarking)。
 
+<!-- TODO: translation -->
+
+### `random` <Experimental /> <Version type="experimental">5.2.0</Version> {#random}
+
+A [random source](/api/random) with the seed of the current test. A run with the same [`seed`](/config/seed) option returns the same values. Each retry and repeat of the test starts again from the first value.
+
+```ts
+import { expect, test } from 'vitest'
+
+test('formats any amount', ({ random }) => {
+  const cents = random.int(0, 1_000_000)
+  expect(parseAmount(formatAmount(cents))).toBe(cents)
+})
+```
+
+See the [Random API](/api/random) for all methods. If you define a fixture with the name `random` with [`test.extend`](#extend-test-context), your fixture replaces the built-in value and its type in tests, hooks and all fixtures that use `random`. Your fixture itself receives the built-in value.
+
 ### `onTestFailed`
 
-[`onTestFailed`](/api/hooks#ontestfailed) 与当前测试用例绑定。当你并发执行多个测试并希望只对某个具体测试进行特殊处理时，这个 API 会非常有用。
+[`onTestFailed`](/api/hooks#ontestfailed) 与当前测试用例绑定。
 
 ### `onTestFinished`
 
-[`onTestFinished`](/api/hooks#ontestfailed) 与当前测试用例绑定。当你并发执行多个测试并希望只对某个特定测试进行特殊处理时，这个 API 会非常有帮助。
+[`onTestFinished`](/api/hooks#ontestfinished) 与当前测试用例绑定。
+
+<!-- TODO: translation -->
+
+## Concurrent Tests {#concurrent-tests}
+
+On Node.js 24 and later, Vitest tracks the current test with [`AsyncLocalStorage`](https://nodejs.org/api/async_context.html#class-asynclocalstorage). This means the global `expect` and global hooks work in [concurrent tests](/api/test#test-concurrent) like the ones from the test context. The following belong to the test whose code started them, even after the test times out:
+
+- the global `expect`: snapshot assertions, `expect.soft`, `.resolves` and `.rejects`, the `expect.assertions`, `expect.hasAssertions`, and [`expect.requireAssertions`](/config/expect#expect-requireassertions) checks, `expect.getState()` and `expect.setState()`, and `this.task` in [custom matchers](/guide/extending-matchers#task)
+- global hooks like [`onTestFinished`](/api/hooks#ontestfinished) and [`onTestFailed`](/api/hooks#ontestfailed)
+- console output
+- the test name reported with an unhandled error
+- steps of `expect.poll`, `vi.waitFor`, and `vi.waitUntil` in [`experimental.traceTimeline`](/config/experimental#experimental-tracetimeline)
+
+Code that runs outside of a test doesn't belong to any test, so its console output and errors can still show the last started test. This includes file and worker [fixtures](#fixture-scopes), which are shared across tests, a test file's top level, and [`setupFiles`](/config/setupfiles).
+
+On Node.js 22 and in browser mode, Vitest only knows which test started last, so in concurrent tests, or after a test times out, the items above can belong to the wrong test. Use `expect`, `onTestFinished`, and `onTestFailed` from the test context in concurrent tests there:
+
+```ts
+import { test } from 'vitest'
+
+test.concurrent('math is easy', ({ expect, onTestFinished }) => {
+  onTestFinished(() => console.log('math is easy finished'))
+  expect(2 + 2).toMatchInlineSnapshot()
+})
+
+test.concurrent('math is hard', ({ expect }) => {
+  expect(2 * 2).toMatchInlineSnapshot()
+})
+```
+
+Vitest doesn't track the current test on Node.js 22 because `AsyncLocalStorage` relies on promise hooks there, which slow down every promise.
 
 <!-- TODO: translation -->
 

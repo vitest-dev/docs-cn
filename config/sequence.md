@@ -12,7 +12,7 @@ outline: deep
 你可以通过点符号在 CLI 中提供排序选项：
 
 ```sh
-npx vitest --sequence.shuffle --sequence.seed=1000
+npx vitest --sequence.shuffle --seed=1000
 ```
 
 ## sequence.sequencer <CRoot />
@@ -126,17 +126,18 @@ Vitest 通常使用缓存对测试进行排序，使耗时较长的测试优先�
 
 如果希望测试并行运行，可通过此选项或 CLI 参数 [`--sequence.concurrent`](/guide/cli) 启用。
 
-::: warning
-当同时启用 `sequence.concurrent` 并行测试和 `expect.requireAssertions` 断言检测时，应使用 [本地 expect 对象](/guide/test-context.html#expect) 而非全局对象，否则可能导致 [特定场景下的假阴性问题(#8469)](https://github.com/vitest-dev/vitest/issues/8469)。
-:::
+<!-- TODO: translation -->
 
-## sequence.seed <CRoot />
+The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` and hooks from the test context.
+
+## sequence.seed <CRoot /> <Deprecated />
 
 - **类型:** `number`
-- **默认值:** `Date.now()`
 - **命令行终端:** `--sequence.seed=1000`
 
-设置随机种子，当测试以随机顺序运行时生效。
+<!-- TODO: translation -->
+
+Use [`seed`](/config/seed) instead. If `seed` is not set, Vitest uses this value as `seed`. If both options are set, Vitest ignores `sequence.seed`. Vitest does not read `sequence.seed` from the resolved config.
 
 ## sequence.hooks
 

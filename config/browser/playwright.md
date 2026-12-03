@@ -54,7 +54,9 @@ export default defineConfig({
 ```
 
 ::: warning
-与 Playwright 测试运行器不同，Vitest 打开一个_single_页面来运行同一文件中定义的所有测试。这意味着隔离仅限于单个测试文件，而不是每个测试。
+<!-- TODO: translation -->
+
+Unlike Playwright Test, Vitest does not create a new browser context for every test or for every test file. Tests in the same file share browser state, and test files can also share browser storage (see [`contextOptions`](#contextoptions)).
 :::
 
 ## launchOptions
@@ -155,14 +157,16 @@ export default defineConfig({
 
 ## contextOptions
 
-Vitest 通过调用 [`browser.newContext()`](https://playwright.dev/docs/api/class-browsercontext) 为每个测试文件创建一个新的上下文。你可以通过指定 [自定义参数](https://playwright.dev/docs/api/class-browser#browser-new-context) 来配置此行为。
+<!-- TODO: translation -->
+
+By default, Vitest creates a browser context by calling [`browser.newContext()`](https://playwright.dev/docs/api/class-browsercontext). You can configure this behaviour by specifying [custom arguments](https://playwright.dev/docs/api/class-browser#browser-new-context).
 
 ::: tip
-请注意，上下文是为每个 _测试文件_ 创建的，而不是像 Playwright 测试运行器那样为每个 _测试_ 创建。
+Vitest does not create a new context for every _test file_. Test files can reuse a context, so cookies, `localStorage`, and other browser storage that one test file sets can be visible in test files that run later.
 :::
 
 ::: warning
-如果我们的服务器通过 HTTPS 提供服务，Vitest 始终将 `ignoreHTTPSErrors` 设置为 `true`，并将 `serviceWorkers` 设置为 `'allow'`，以支持通过 [MSW](https://mswjs.io) 进行模块模拟。
+Vitest always sets `ignoreHTTPSErrors` to `true`, so that tests can run when your server uses an HTTPS certificate that the browser does not trust, such as a self-signed certificate.
 
 建议使用 [`test.browser.viewport`](/config/browser/headless) 而不是在此处指定它，因为在无头模式下运行测试时会丢失该设置。
 :::

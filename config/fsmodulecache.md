@@ -13,11 +13,35 @@ outline: deep
 
 工作区中的所有项目共用一个缓存目录。默认情况下，该目录位于工作区根目录的 `node_modules` 中，因此重新安装依赖项时，缓存也会随之失效。你可以通过 [`fsModuleCachePath`](/config/fsmodulecachepath) 更改缓存目录，也可以运行 [`vitest --clearCache`](/guide/cli#clearcache) 删除缓存。
 
+<!-- TODO: translation -->
+
+If the config and the CLI do not set this option, Vitest reads it from the `VITEST_FS_MODULE_CACHE` environment variable. Set it to `false` to disable the cache without changing the project:
+
+```shell
+VITEST_FS_MODULE_CACHE=false vitest
+```
+
 ::: warning 浏览器支持
 目前，此选项对 [浏览器模式](/guide/browser/) 无效。
 :::
 
-如果要调试模块的缓存状态，可以设置 `DEBUG=vitest:cache:fs` 环境变量并运行 Vitest：
+<!-- TODO: translation -->
+
+The summary at the end of a test run shows how many modules Vitest read from the cache and how many it transformed:
+
+```txt
+ Test Files  4 passed (4)
+      Tests  312 passed (312)
+      Cache  209 from disk, 5 transformed
+   Start at  11:37:00
+   Duration  1.84s
+```
+
+<!-- TODO: translation -->
+
+On the first run, when the cache directory is created, the row also shows where the modules are saved. The row is not printed when the cache is disabled.
+
+You can debug if your modules are cached by running vitest with a `DEBUG=vitest:cache:fs` environment variable:
 
 ```shell
 DEBUG=vitest:cache:fs vitest --fsModuleCache

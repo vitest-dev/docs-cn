@@ -268,19 +268,21 @@ export default defineConfig({
 })
 ```
 
-你也可以使用 Vite 的 [`ssr.resolve.noExternal`](https://vite.dev/config/ssr-options#ssr-resolve-noexternal) 达到相同目的。适用于当依赖在 SSR 构建中也需要由 Vite 打包时，Vitest 将 `ssr.resolve.noExternal` 合并到 [`server.deps.inline`](/config/server#server-deps-inline) 中：
+你也可以使用 Vite 的 [`ssr.noExternal`](https://cn.vite.dev/config/ssr-options#ssr-noexternal) 达到相同目的。适用于当依赖在 SSR 构建中也需要由 Vite 打包时，Vitest 将 `ssr.noExternal` 合并到 [`server.deps.inline`](/config/server#server-deps-inline) 中：
 
 ```ts [vitest.config.js]
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   ssr: {
-    resolve: {
-      noExternal: ['wrapper-package', 'broken-package'],
-    },
+    noExternal: ['wrapper-package', 'broken-package'],
   },
 })
 ```
+
+<!-- TODO: translation -->
+
+However, Vitest matches these patterns against the full file path of each module, not the package name as Vite does. So an anchored regular expression like `/^@scope\/pkg/` never matches in Vitest. A plain string like `'pkg'` also matches every package whose name starts with it, such as `pkg-utils`.
 
 ## 不完全支持 CommonJS 源码 {#commonjs-source-code-is-not-fully-supported}
 

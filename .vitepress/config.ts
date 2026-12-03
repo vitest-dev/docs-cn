@@ -476,6 +476,14 @@ export default ({ mode }: { mode: string }) => {
                     link: '/config/unstubglobals',
                   },
                   {
+                    text: 'restoreRandom',
+                    link: '/config/restorerandom',
+                  },
+                  {
+                    text: 'fakeRandom',
+                    link: '/config/fakerandom',
+                  },
+                  {
                     text: 'snapshotFormat',
                     link: '/config/snapshotformat',
                   },
@@ -522,6 +530,10 @@ export default ({ mode }: { mode: string }) => {
                   {
                     text: 'sequence',
                     link: '/config/sequence',
+                  },
+                  {
+                    text: 'seed',
+                    link: '/config/seed',
                   },
                   {
                     text: 'tags',
@@ -950,6 +962,10 @@ export default ({ mode }: { mode: string }) => {
                     link: '/guide/test-annotations',
                   },
                   {
+                    text: 'Seeded Tests',
+                    link: '/guide/seeded-tests',
+                  },
+                  {
                     text: '扩展匹配器',
                     link: '/guide/extending-matchers',
                   },
@@ -1200,6 +1216,10 @@ export default ({ mode }: { mode: string }) => {
               {
                 text: 'Vi Utility',
                 link: '/api/vi',
+              },
+              {
+                text: 'Random',
+                link: '/api/random',
               },
               {
                 text: 'Expect',

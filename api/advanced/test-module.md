@@ -154,7 +154,7 @@ interface ImportDuration {
 function logs(): ReadonlyArray<UserConsoleLog>
 ```
 
-测试收集期间在模块顶层记录的 console 日志。例如：
+测试收集期间在模块顶层记录的 console 日志（[`UserConsoleLog`](/api/advanced/test-case#logs)）。例如：
 
 ```ts
 console.log('included') // [!code highlight]

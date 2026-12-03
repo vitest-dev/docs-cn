@@ -321,7 +321,6 @@ describe('outer', () => {
 
 - 同一文件内的测试可并行运行
 - 每个并发测试仍会各自执行 `beforeEach` 和 `afterEach` 钩子
-- 并发快照须使用 [测试上下文](/guide/test-context)：`test.concurrent('name', async ({ expect }) => {})`
 
 ### 6. 报告阶段 {#_6-reporting-phase}
 

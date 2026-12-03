@@ -41,9 +41,9 @@ exports['toUpperCase 1'] = '"FOOBAR"'
 
 Vitest 会存储接收值的序列化表示。快照渲染功能由 [`@vitest/pretty-format`](https://npmx.dev/package/@vitest/pretty-format) 提供支持。通过 [`snapshotFormat`](/config/snapshotformat) 可配置 Vitest 中的通用快照格式化行为。如需进一步定制，你可实现自己的 [自定义序列化器](#custom-serializer) 或 [自定义快照匹配器](#custom-snapshot-matchers)。
 
-::: warning
-在异步并发测试中使用快照时，由于 JavaScript 的限制，你需要使用 [测试环境](/guide/test-context) 中的 `expect` 来确保检测到正确的测试。
-:::
+<!-- TODO: translation -->
+
+The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` from the test context for snapshots.
 
 同样，你可以使用 [`toMatchInlineSnapshot()`](/api/expect#tomatchinlinesnapshot) 将内联快照存储在测试文件中。
 
@@ -70,10 +70,6 @@ it('toUpperCase', () => {
 这允许你直接查看期望输出，而无需跨不同的文件跳转。
 
 ## 更新快照 {#updating-snapshots}
-
-::: warning
-在异步并发测试中使用快照时，由于 JavaScript 的限制，你需要使用 [测试环境](/guide/test-context) 中的 `expect` 来确保检测到正确的测试。
-:::
 
 当接收到的值与快照不匹配时，测试将失败，并显示它们之间的差异。当需要更改快照时，你可能希望从当前状态更新快照。
 
