@@ -11,10 +11,9 @@ outline: deep
 
 无论结果如何，每个测试都会重复运行指定的次数。使用 [`repeats`](/api/test#repeats) 测试选项的测试将优先于此值。
 
-<<<<<<< HEAD
-适用于验证测试在多次运行中的稳定性。如果测试在任何一次重复中失败，整个测试将被报告为失败。
-=======
-This is useful for verifying that tests are stable across multiple runs. If a test fails on any repetition, the whole test is reported as failed. A failure that reaches the [`bail`](/config/bail) limit stops the next repeats. If a repeat calls `skip()`, Vitest skips only this repeat. The test is skipped only if all of its repeats are skipped.
+<!-- TODO: translation -->
+
+适用于验证测试在多次运行中的稳定性。如果测试在任何一次重复中失败，整个测试将被报告为失败。A failure that reaches the [`bail`](/config/bail) limit stops the next repeats. If a repeat calls `skip()`, Vitest skips only this repeat. The test is skipped only if all of its repeats are skipped.
 
 Each repeat gets its own seed for [`context.random`](/api/random) and [`vi.useFakeRandom`](/api/vi#vi-usefakerandom). See [Seeded Tests](/guide/seeded-tests).
 
@@ -31,4 +30,3 @@ export default defineConfig({
   },
 })
 ```
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1

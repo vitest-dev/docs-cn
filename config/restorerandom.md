@@ -3,6 +3,8 @@ title: restoreRandom | Config
 outline: deep
 ---
 
+<!-- TODO: translation -->
+
 # restoreRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#restorerandom}
 
 - **Type:** `boolean`

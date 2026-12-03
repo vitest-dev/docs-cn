@@ -229,11 +229,7 @@ describe('the validation works correctly', { meta: { decorated: true } }, () => 
 function logs(): ReadonlyArray<UserConsoleLog>
 ```
 
-<<<<<<< HEAD
-此套件测试收集期间记录的 console 日志。例如：
-=======
-Console logs ([`UserConsoleLog`](/api/advanced/test-case#logs)) recorded during test collection of this suite. For example:
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
+此套件在测试收集期间记录的 console 日志（[`UserConsoleLog`](/api/advanced/test-case#logs)）。例如：
 
 ```ts
 describe('suite', () => {

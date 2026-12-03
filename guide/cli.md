@@ -67,6 +67,8 @@ $ vitest basic/foo.test.ts:10-25 # ❌
 vitest related /src/index.ts /src/hello-world.js
 ```
 
+<!-- TODO: translation -->
+
 `vitest related` cannot be used with [`--changed`](/config/changed) or `--since-last-run`. To run the tests affected by the files that git reports as changed, use `vitest run --changed`.
 
 ::: tip
@@ -308,7 +310,11 @@ A test file runs completely if it failed outside of a test, for example in a `be
 
 The flag can be combined with other filters. For example, `vitest run --last-failed -t login` runs only the failed tests whose names match `login`. In watch mode, only the first run is limited to the failed tests.
 
+<!-- TODO: translation -->
+
 The run uses the [seed](/config/seed) of the run in which the tests failed, so a failure that depends on the seed fails again.
+
+<!-- TODO: translation -->
 
 ### replay-seed <Version type="experimental">5.2.0</Version> {#replay-seed}
 

@@ -49,13 +49,8 @@ npm i -D @vitest/coverage-istanbul
 这让用户在享受 V8 覆盖率高速执行的同时，也能获得 Istanbul 覆盖率的高准确度。
 :::
 
-<<<<<<< HEAD
 Vitest 默认采用 `v8` 作为覆盖率提供器。
 此提供器依赖于基于 [V8 引擎](https://v8.dev/) 的 JavaScript 运行环境，比如 NodeJS、Deno，或者 Google Chrome 等 Chromium 内核的浏览器。
-=======
-By default Vitest uses `'v8'` coverage provider.
-This provider requires JavaScript runtime that's implemented on top of [V8 engine](https://v8.dev/), such as NodeJS, Deno or any Chromium based browsers such as Google Chrome.
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 覆盖率收集是在程序运行时完成的，通过 [`node:inspector`](https://nodejs.org/api/inspector.html) 模块以及浏览器中的 [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/tot/Profiler/) 协议 与 V8 交互即可实现。这样，用户的源码可以直接被执行，而不需要事先进行插桩处理。
 
@@ -118,7 +113,6 @@ globalThis.__VITEST_COVERAGE__ ||= {} // [!code ++]
 globalThis.__VITEST_COVERAGE__[filename] = coverage // [!code ++]
 ```
 
-<<<<<<< HEAD
 - ✅ 可以在任何 JavaScript 环境中使用
 - ✅ 已被业界广泛采用并在 13 年中得到充分验证
 - ✅ 某些情况下执行速度优于 V8，因为插桩可以只针对特定文件，而 V8 会对所有模块插桩
@@ -126,31 +120,15 @@ globalThis.__VITEST_COVERAGE__[filename] = coverage // [!code ++]
 - ❌ 由于插桩带来的额外开销，执行速度普遍比 V8 慢
 - ❌ 插桩会使文件体积变大
 - ❌ 内存消耗比 V8 更高
-=======
-- ✅ Works on any JavaScript runtime
-- ✅ Widely used and battle-tested for over 13 years.
-- ✅ In some cases faster than V8. Coverage instrumentation can be limited to specific files, as opposed to V8 where all modules are instrumented.
-- ❌ Source code is transformed to add instrumentation before running
-- ❌ Execution speed is slower than V8 due to instrumentation overhead
-- ❌ Memory usage is higher than V8
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 <div style="display: flex; flex-direction: column; align-items: center; padding: 2rem 0; max-width: 20rem;">
   <Box>测试文件</Box>
   <ArrowDown />
-<<<<<<< HEAD
-  <Box>使用 Javascript 进行预插桩</Box>
-=======
-  <Box>Pre‑instrumentation on JavaScript side</Box>
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
+  <Box>使用 JavaScript 进行预插桩</Box>
   <ArrowDown />
   <Box>运行文件</Box>
   <ArrowDown />
-<<<<<<< HEAD
-  <Box>从 Javascript 作用域收集覆盖率结果</Box>
-=======
-  <Box>Collect coverage results from JavaScript scope</Box>
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
+  <Box>从 JavaScript 作用域收集覆盖率结果</Box>
   <ArrowDown />
   <Box>将覆盖率结果映射到源文件</Box>
   <ArrowDown />

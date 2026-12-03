@@ -1234,6 +1234,8 @@ vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 vi.useFakeTimers({ toNotFake: ['setInterval'] })
 ```
 
+<!-- TODO: translation -->
+
 Use `tickMode` to start fake timers in one of the modes of [`vi.setTimerTickMode()`](#vi-settimertickmode):
 
 ```ts
@@ -1301,10 +1303,9 @@ function useRealTimers(): Vitest
 
 当定时器用完后，我们可以调用此方法将模拟的计时器返回到其原始实现。之前调度的计时器都将被丢弃。
 
-<<<<<<< HEAD
-## 工具函数 {#miscellaneous}
-=======
-## Fake Random Values
+<!-- TODO: translation -->
+
+## Fake Random Values {#fake-random-values}
 
 ### vi.useFakeRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#vi-usefakerandom}
 
@@ -1371,8 +1372,7 @@ function useRealRandom(): Vitest
 
 Restores the functions that [`vi.useFakeRandom()`](#vi-usefakerandom) replaced. To restore them before each test, set [`restoreRandom`](/config/restorerandom).
 
-## Miscellaneous
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
+## 工具函数 {#miscellaneous}
 
 Vitest 提供的一组有用的工具函数。
 
@@ -1571,6 +1571,8 @@ const json = await vi.hoisted(async () => {
   return response.json()
 })
 ```
+
+<!-- TODO: translation -->
 
 ### vi.createRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#vi-createrandom}
 

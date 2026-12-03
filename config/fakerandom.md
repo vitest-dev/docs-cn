@@ -3,6 +3,8 @@ title: fakeRandom | Config
 outline: deep
 ---
 
+<!-- TODO: translation -->
+
 # fakeRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#fakerandom}
 
 - **Type:** `{ enableGlobally?: boolean }`

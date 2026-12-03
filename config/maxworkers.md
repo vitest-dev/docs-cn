@@ -5,17 +5,10 @@ outline: deep
 
 # maxWorkers
 
-<<<<<<< HEAD
 - **类型:** `number | string`
 - **默认值:**
-  - 如果禁用 [`watch`](/config/watch)，并发数量为系统全部可用并发数量
-  - 如果启用 [`watch`](/config/watch)，并发数量为系统全部可用并发数量的一半
-=======
-- **Type:** `number | string`
-- **Default:**
-  - if [`watch`](/config/watch) is disabled, uses all available parallelism minus one core for the main thread (minimum 1)
-  - if [`watch`](/config/watch) is enabled, uses half of all available parallelism (minimum 1)
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
+  - 如果禁用 [`watch`](/config/watch)，并发数为系统可用并行度减 1，为主线程保留一个核心（最少为 1）
+  - 如果启用 [`watch`](/config/watch)，并发数为系统可用并行度的一半（最少为 1）
 
 定义测试工作线程的最大并发数。可接受数值或百分比字符串作为参数：
 

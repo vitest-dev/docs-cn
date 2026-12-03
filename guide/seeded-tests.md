@@ -3,6 +3,8 @@ title: Seeded Tests | Guide
 outline: deep
 ---
 
+<!-- TODO: translation -->
+
 # Seeded Tests <Experimental /> <Version type="experimental">5.2.0</Version> {#seeded-tests}
 
 A seeded test gets all of its random values from a seed. Vitest can repeat the test with other seeds to find the values that make it fail, and run 1 seed again to debug the failure. This is a small form of deterministic simulation testing: the test controls the random parts of a system, for example the order of network messages, and checks the result for many orders.

@@ -158,6 +158,8 @@ type Retry = number | {
 
 这适用于调试偶发性失败的测试。
 
+<!-- TODO: translation -->
+
 Each repeat gets its own seed for [`context.random`](/api/random) and [`vi.useFakeRandom`](/api/vi#vi-usefakerandom), so a test that uses them runs with other values each time. If a repeat that used its seed fails, Vitest prints the seed and a command that runs the test with this seed. See [Seeded Tests](/guide/seeded-tests).
 
 If a repeat calls `skip()`, Vitest skips only this repeat, and the next repeats run. The test is skipped only if all of its repeats are skipped.
@@ -177,6 +179,8 @@ test('the queue keeps the order of messages', { repeats: 99 }, async ({ random }
 })
 ```
 
+<!-- TODO: translation -->
+
 ### seeds <Experimental /> <Version type="experimental">5.2.0</Version> {#seeds}
 
 - **Type:** `string[]`
@@ -193,6 +197,8 @@ test('one leader per term', { repeats: 199, seeds: ['3fa2c9e1b07d5a44'] }, async
 ```
 
 The test runs 201 times: first the seed `3fa2c9e1b07d5a44`, then the 200 runs of `repeats`. A test with `seeds` and without `repeats` runs its seeds and then 1 time with its own seed. The `repeats` of a [tag](/guide/test-tags) or of the config also apply to a test with `seeds`. A tag cannot set `seeds`.
+
+<!-- TODO: translation -->
 
 ### fakeRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#fakerandom}
 
@@ -505,11 +511,9 @@ test.only.concurrent(/* ... */) // 或 test.concurrent.only(/* ... */)
 test.todo.concurrent(/* ... */) // 或 test.concurrent.todo(/* ... */)
 ```
 
-<<<<<<< HEAD
-在运行并发测试时，快照和断言须使用来自本地 [测试上下文](/guide/test-context.md) 的 `expect`，以确保能正确关联到对应的测试。
-=======
+<!-- TODO: translation -->
+
 The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` and hooks from the test context.
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 ```ts
 test.concurrent('test 1', async ({ expect }) => {

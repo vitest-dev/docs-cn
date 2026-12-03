@@ -3,6 +3,8 @@ title: seed | Config
 outline: deep
 ---
 
+<!-- TODO: translation -->
+
 # seed <CRoot /> <Experimental /> <Version type="experimental">5.2.0</Version> {#seed}
 
 - **Type:** `'random' | string | number`

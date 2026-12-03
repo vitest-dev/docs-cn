@@ -962,15 +962,11 @@ export default ({ mode }: { mode: string }) => {
                     link: '/guide/test-annotations',
                   },
                   {
-<<<<<<< HEAD
-                    text: '扩展匹配器',
-=======
                     text: 'Seeded Tests',
                     link: '/guide/seeded-tests',
                   },
                   {
-                    text: 'Extending Matchers',
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
+                    text: '扩展匹配器',
                     link: '/guide/extending-matchers',
                   },
                   {

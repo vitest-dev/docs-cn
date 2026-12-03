@@ -607,13 +607,11 @@ function disableCoverage(): void
 function getSeed(): string
 ```
 
-<<<<<<< HEAD
-如果测试以随机顺序运行，则返回种子值。
-=======
+<!-- TODO: translation -->
+
 Returns the seed of the run: the value of the [`seed`](/config/seed) option as a string, or the random seed that Vitest generated for this run.
 
 Before Vitest 5.2, it returned a number, and `null` if the tests did not run in a random order.
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
 
 ## experimental_parseSpecification <Version type="experimental">4.0.0</Version> <Experimental /> {#parsespecification}
 

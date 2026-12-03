@@ -3,6 +3,8 @@ title: Random API
 outline: deep
 ---
 
+<!-- TODO: translation -->
+
 # Random <Experimental /> <Version type="experimental">5.2.0</Version> {#random}
 
 A random source returns random values from a seed. Two sources with the same seed return the same values in the same order, so a run with the same [`seed`](/config/seed) option repeats the values of the previous run. There are 3 ways to get a random source:

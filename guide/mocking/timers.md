@@ -55,6 +55,8 @@ Some Vitest APIs wait for a condition to be met. When fake timers are enabled, t
 - [`expect.poll`](/api/expect#poll) advances timers by `interval` after every failed attempt.
 - In Browser Mode, [`expect.element`](/api/browser/assertions) advances timers while it retries, and [locator](/api/browser/locators#methods) and [`userEvent`](/api/browser/interactivity) methods that take an element advance them while they run, even when the element already exists. The amount depends on how long the action takes in real time, so it can vary between runs. Methods that don't take an element, such as `userEvent.keyboard` and `userEvent.tab`, don't advance timers.
 
+<!-- TODO: translation -->
+
 ## Tick Modes {#tick-modes}
 
 By default, fake timers only move when you advance them or when one of the APIs above runs. [`vi.setTimerTickMode`](/api/vi#vi-settimertickmode) or the [`fakeTimers.tickMode`](/config/faketimers#faketimers-tickmode) option makes them advance on their own:

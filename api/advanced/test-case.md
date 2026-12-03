@@ -368,6 +368,8 @@ function annotations(): ReadonlyArray<TestAnnotation>
 
 通过 [`task.annotate`](/guide/test-context#annotate) API，在测试执行过程中添加的 [测试注释](/guide/test-annotations)。
 
+<!-- TODO: translation -->
+
 Each annotation has the `retryIndex` and `repeatIndex` of the [attempt](#attempts) that added it. The output of a failed test shows only the annotations of the attempts with the shown error.
 
 ## artifacts <Version type="experimental">4.0.11</Version> <Experimental /> {#artifacts}
@@ -392,10 +394,9 @@ function toTestSpecification(): TestSpecification
 function logs(): ReadonlyArray<UserConsoleLog>
 ```
 
-<<<<<<< HEAD
 测试执行期间记录的 console 日志。
-=======
-Console logs recorded during the test execution.
+
+<!-- TODO: translation -->
 
 ```ts
 interface UserConsoleLog {
@@ -431,4 +432,3 @@ interface UserConsoleLog {
   repeatIndex?: number
 }
 ```
->>>>>>> 25f9c69109a70be38e2a5b48ade2d239e3f92ba1
