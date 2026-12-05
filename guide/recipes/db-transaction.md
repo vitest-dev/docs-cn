@@ -1,5 +1,10 @@
 ---
+<<<<<<< HEAD
 title: 一个测试对应一个数据库事务 | 技巧
+=======
+title: Database Transaction per Test | Recipes
+description: "Wrap each test in a database transaction that rolls back, with `aroundEach` and a fixture."
+>>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 一个测试对应一个数据库事务 {#database-transaction-per-test}
