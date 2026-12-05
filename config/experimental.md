@@ -5,6 +5,7 @@ outline: deep
 
 # experimental
 
+<<<<<<< HEAD
 ## experimental.openTelemetry <Version type="experimental">4.0.11</Version> {#experimental-opentelemetry}
 
 ::: tip 功能反馈
@@ -79,6 +80,8 @@ export default defineConfig({
 请注意 Node 必须能够直接处理 `sdkPath` 指向的内容，因为它不会被 Vitest 转换。了解如何在 Vitest 中使用 OpenTelemetry ，详情参阅 [指南](/guide/open-telemetry)。
 :::
 
+=======
+>>>>>>> 26408ede97baf08946344741d7158453935f2939
 ## experimental.importDurations <Version type="experimental">4.1.0</Version> {#experimental-importdurations}
 
 ::: tip 功能反馈

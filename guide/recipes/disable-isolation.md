@@ -1,5 +1,10 @@
 ---
+<<<<<<< HEAD
 title: 按文件配置隔离 | 技巧
+=======
+title: Per-File Isolation Settings | Recipes
+description: "Turn isolation off for unit tests and keep it for integration tests, with projects."
+>>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 按文件配置隔离 {#per-file-isolation-settings}

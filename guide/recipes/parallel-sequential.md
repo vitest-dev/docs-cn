@@ -1,5 +1,10 @@
 ---
+<<<<<<< HEAD
 title: 并行和串行测试文件 | 技巧
+=======
+title: Parallel and Sequential Test Files | Recipes
+description: "Run most test files in parallel and some files one after the other, with 2 projects."
+>>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 并行和串行测试文件 {#parallel-and-sequential-test-files}
