@@ -13,6 +13,7 @@ import Experimental from '../components/Experimental.vue'
 import Version from '../components/Version.vue'
 import './styles.css'
 import '@shikijs/vitepress-twoslash/style.css'
+import 'virtual:group-icons.css'
 
 if (inBrowser) {
   // redirect old hash links (e.g. /config/#reporters -> /config/reporters)
