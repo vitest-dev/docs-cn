@@ -1,5 +1,6 @@
 ---
 title: 扩展浏览器定位器 | 技巧
+description: "Add your own locators for the parts of your app, with `locators.extend`."
 ---
 
 # 领域定位器 {#domain-locators}

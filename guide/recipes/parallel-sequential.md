@@ -1,5 +1,6 @@
 ---
 title: 并行和串行测试文件 | 技巧
+description: "Run most test files in parallel and some files one after the other, with 2 projects."
 ---
 
 # 并行和串行测试文件 {#parallel-and-sequential-test-files}

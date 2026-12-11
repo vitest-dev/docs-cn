@@ -1,5 +1,6 @@
 ---
 title: 自定义断言工具函数 | 技巧
+description: "Write assertion helpers whose errors point at the test that called them, with `vi.defineHelper`."
 ---
 
 # 自定义断言工具函数 {#custom-assertion-helpers}

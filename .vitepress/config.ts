@@ -92,6 +92,10 @@ export default ({ mode }: { mode: string }) => {
                 '.spec.js': 'vscode-icons:file-type-testjs',
                 '.test.js': 'vscode-icons:file-type-testjs',
                 next: '',
+                vlt: {
+                  dark: 'vscode-icons:file-type-vlt',
+                  light: 'vscode-icons:file-type-light-vlt',
+                },
               },
             }),
           ],
@@ -235,9 +239,10 @@ export default ({ mode }: { mode: string }) => {
           },
 
           nav: [
-            { text: '指南', link: '/guide/', activeMatch: '^/guide/' },
+            { text: '指南', link: '/guide/', activeMatch: '^/guide/(?!recipes/)' },
             { text: 'API', link: '/api/test', activeMatch: '^/api/' },
             { text: '配置', link: '/config/', activeMatch: '^/config/' },
+            { text: '技巧', link: '/guide/recipes/', activeMatch: '^/guide/recipes/' },
             {
               text: '博客',
               link: '/blog',
@@ -300,13 +305,13 @@ export default ({ mode }: { mode: string }) => {
           sidebar: {
             '/config': [
               {
+                text: '配置文件',
+                link: '/config/',
+              },
+              {
                 text: '配置索引',
                 collapsed: false,
                 items: [
-                  {
-                    text: '配置 Vitest',
-                    link: '/config/',
-                  },
                   {
                     text: 'include',
                     link: '/config/include',
@@ -648,10 +653,14 @@ export default ({ mode }: { mode: string }) => {
                     link: '/config/changed',
                   },
                   {
+                    text: 'openTelemetry',
+                    link: '/config/opentelemetry',
+                  },
+                  {
                     text: 'experimental',
                     link: '/config/experimental',
                   },
-                ],
+                ].sort((a, b) => a.text.localeCompare(b.text)),
               },
               {
                 text: '浏览器模式',
@@ -675,82 +684,84 @@ export default ({ mode }: { mode: string }) => {
                       },
                     ],
                   },
-                  {
-                    text: 'browser.enabled',
-                    link: '/config/browser/enabled',
-                  },
-                  {
-                    text: 'browser.instances',
-                    link: '/config/browser/instances',
-                  },
-                  {
-                    text: 'browser.headless',
-                    link: '/config/browser/headless',
-                  },
-                  {
-                    text: 'browser.testerHtmlPath',
-                    link: '/config/browser/testerhtmlpath',
-                  },
-                  {
-                    text: 'browser.provider',
-                    link: '/config/browser/provider',
-                  },
-                  {
-                    text: 'browser.ui',
-                    link: '/config/browser/ui',
-                  },
-                  {
-                    text: 'browser.detailsPanelPosition',
-                    link: '/config/browser/detailspanelposition',
-                  },
-                  {
-                    text: 'browser.viewport',
-                    link: '/config/browser/viewport',
-                  },
-                  {
-                    text: 'browser.locators',
-                    link: '/config/browser/locators',
-                  },
-                  {
-                    text: 'browser.screenshotDirectory',
-                    link: '/config/browser/screenshotdirectory',
-                  },
-                  {
-                    text: 'browser.screenshotFailures',
-                    link: '/config/browser/screenshotfailures',
-                  },
-                  {
-                    text: 'browser.dependencySourcemaps',
-                    link: '/config/browser/dependencysourcemaps',
-                  },
-                  {
-                    text: 'browser.orchestratorScripts',
-                    link: '/config/browser/orchestratorscripts',
-                  },
-                  {
-                    text: 'browser.commands',
-                    link: '/config/browser/commands',
-                  },
-                  {
-                    text: 'browser.connectTimeout',
-                    link: '/config/browser/connecttimeout',
-                  },
-                  {
-                    text: 'browser.trace',
-                    link: '/config/browser/trace',
-                  },
-                  {
-                    text: 'browser.trackUnhandledErrors',
-                    link: '/config/browser/trackunhandlederrors',
-                  },
-                  {
-                    text: 'browser.importMapMocks',
-                    link: '/config/browser/importmapmocks',
-                  },
-                  {
-                    text: 'browser.expect',
-                    link: '/config/browser/expect',
-                  },
+                  ...[
+                    {
+                      text: 'browser.enabled',
+                      link: '/config/browser/enabled',
+                    },
+                    {
+                      text: 'browser.instances',
+                      link: '/config/browser/instances',
+                    },
+                    {
+                      text: 'browser.headless',
+                      link: '/config/browser/headless',
+                    },
+                    {
+                      text: 'browser.testerHtmlPath',
+                      link: '/config/browser/testerhtmlpath',
+                    },
+                    {
+                      text: 'browser.provider',
+                      link: '/config/browser/provider',
+                    },
+                    {
+                      text: 'browser.ui',
+                      link: '/config/browser/ui',
+                    },
+                    {
+                      text: 'browser.detailsPanelPosition',
+                      link: '/config/browser/detailspanelposition',
+                    },
+                    {
+                      text: 'browser.viewport',
+                      link: '/config/browser/viewport',
+                    },
+                    {
+                      text: 'browser.locators',
+                      link: '/config/browser/locators',
+                    },
+                    {
+                      text: 'browser.screenshotDirectory',
+                      link: '/config/browser/screenshotdirectory',
+                    },
+                    {
+                      text: 'browser.screenshotFailures',
+                      link: '/config/browser/screenshotfailures',
+                    },
+                    {
+                      text: 'browser.dependencySourcemaps',
+                      link: '/config/browser/dependencysourcemaps',
+                    },
+                    {
+                      text: 'browser.orchestratorScripts',
+                      link: '/config/browser/orchestratorscripts',
+                    },
+                    {
+                      text: 'browser.commands',
+                      link: '/config/browser/commands',
+                    },
+                    {
+                      text: 'browser.connectTimeout',
+                      link: '/config/browser/connecttimeout',
+                    },
+                    {
+                      text: 'browser.trace',
+                      link: '/config/browser/trace',
+                    },
+                    {
+                      text: 'browser.trackUnhandledErrors',
+                      link: '/config/browser/trackunhandlederrors',
+                    },
+                    {
+                      text: 'browser.importMapMocks',
+                      link: '/config/browser/importmapmocks',
+                    },
+                    {
+                      text: 'browser.expect',
+                      link: '/config/browser/expect',
+                    },
+                  ].sort((a, b) => a.text.localeCompare(b.text)),
                 ],
               },
               // {
@@ -776,6 +787,72 @@ export default ({ mode }: { mode: string }) => {
               //   text: 'vscode',
               //   link: '/config/vscode',
               // },
+            ],
+            '/guide/recipes': [
+              // Recipes — end-to-end patterns that solve a concrete problem by
+              // combining multiple features. Each entry is titled by the problem
+              // ("Database Transaction per Test"), not the feature. Add a recipe
+              // when a single feature page would over-explain, when the value
+              // comes from composition, or when users would search by intent
+              // rather than by API name.
+              {
+                // text: 'Recipes',
+                collapsed: false,
+                items: [
+                  {
+                    text: '一个测试对应一个数据库事务',
+                    link: '/guide/recipes/db-transaction',
+                  },
+                  {
+                    text: '优雅地取消长时间运行的操作',
+                    link: '/guide/recipes/cancellable',
+                  },
+                  {
+                    text: '等待异步条件',
+                    link: '/guide/recipes/wait-for',
+                  },
+                  {
+                    text: '在测试中收窄类型',
+                    link: '/guide/recipes/type-narrowing',
+                  },
+                  {
+                    text: '自定义断言工具函数',
+                    link: '/guide/recipes/custom-assertions',
+                  },
+                  {
+                    text: '监视非直接导入的文件',
+                    link: '/guide/recipes/watch-templates',
+                  },
+                  {
+                    text: '扩展浏览器定位器',
+                    link: '/guide/recipes/browser-locators',
+                  },
+                  {
+                    text: 'Schema 驱动断言',
+                    link: '/guide/recipes/schema-matching',
+                  },
+                  {
+                    text: '使用 `using` 自动清理',
+                    link: '/guide/recipes/explicit-resources',
+                  },
+                  {
+                    text: '使用 `vi.when` 进行条件模拟',
+                    link: '/guide/recipes/conditional-mocking',
+                  },
+                  {
+                    text: '按文件配置隔离',
+                    link: '/guide/recipes/disable-isolation',
+                  },
+                  {
+                    text: '并行和串行测试文件',
+                    link: '/guide/recipes/parallel-sequential',
+                  },
+                  {
+                    text: '仅运行受影响的测试',
+                    link: '/guide/recipes/affected-tests',
+                  },
+                ],
+              },
             ],
             '/guide': [
               {
@@ -1069,73 +1146,9 @@ export default ({ mode }: { mode: string }) => {
                   },
                 ],
               },
-              // Recipes — end-to-end patterns that solve a concrete problem by
-              // combining multiple features. Each entry is titled by the problem
-              // ("Database Transaction per Test"), not the feature. Add a recipe
-              // when a single feature page would over-explain, when the value
-              // comes from composition, or when users would search by intent
-              // rather than by API name.
-              {
-                text: '技巧',
-                collapsed: false,
-                items: [
-                  {
-                    text: '一个测试对应一个数据库事务',
-                    link: '/guide/recipes/db-transaction',
-                  },
-                  {
-                    text: '优雅地取消长时间运行的操作',
-                    link: '/guide/recipes/cancellable',
-                  },
-                  {
-                    text: '等待异步条件',
-                    link: '/guide/recipes/wait-for',
-                  },
-                  {
-                    text: '在测试中收窄类型',
-                    link: '/guide/recipes/type-narrowing',
-                  },
-                  {
-                    text: '自定义断言工具函数',
-                    link: '/guide/recipes/custom-assertions',
-                  },
-                  {
-                    text: '监视非直接导入的文件',
-                    link: '/guide/recipes/watch-templates',
-                  },
-                  {
-                    text: '扩展浏览器定位器',
-                    link: '/guide/recipes/browser-locators',
-                  },
-                  {
-                    text: 'Schema 驱动断言',
-                    link: '/guide/recipes/schema-matching',
-                  },
-                  {
-                    text: '使用 `using` 自动清理',
-                    link: '/guide/recipes/explicit-resources',
-                  },
-                  {
-                    text: '使用 `vi.when` 进行条件模拟',
-                    link: '/guide/recipes/conditional-mocking',
-                  },
-                  {
-                    text: '按文件配置隔离',
-                    link: '/guide/recipes/disable-isolation',
-                  },
-                  {
-                    text: '并行和串行测试文件',
-                    link: '/guide/recipes/parallel-sequential',
-                  },
-                  {
-                    text: 'Running Only Affected Tests',
-                    link: '/guide/recipes/affected-tests',
-                  },
-                ],
-              },
               {
                 text: '高级指南',
-                collapsed: true,
+                collapsed: false,
                 items: [
                   {
                     text: '快速开始',

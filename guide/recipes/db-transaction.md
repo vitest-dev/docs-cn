@@ -1,5 +1,6 @@
 ---
 title: 一个测试对应一个数据库事务 | 技巧
+description: "Wrap each test in a database transaction that rolls back, with `aroundEach` and a fixture."
 ---
 
 # 一个测试对应一个数据库事务 {#database-transaction-per-test}

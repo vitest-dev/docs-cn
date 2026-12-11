@@ -1,5 +1,6 @@
 ---
 title: 使用 vi.when 进行条件模拟 | 技巧
+description: "Return different values for different arguments of a mock with `vi.when`."
 ---
 
 # 使用 vi.when 进行条件模拟 {#conditional-mocking-with-vi-when}

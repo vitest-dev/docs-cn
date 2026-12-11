@@ -1,5 +1,6 @@
 ---
 title: 在测试中收窄类型 | 技巧
+description: "Narrow a value that can be `null` or `undefined` with `expect.assert`, without casts."
 ---
 
 # 在测试中收窄类型 {#type-narrowing-in-tests}

@@ -1,5 +1,6 @@
 ---
 title: 使用 `using` 自动清理 | 技巧
+description: "Restore spies and mocks automatically at the end of a block with the `using` keyword."
 ---
 
 # 使用 `using` 自动清理 {#auto-cleanup-with-using}

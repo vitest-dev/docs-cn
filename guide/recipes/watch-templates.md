@@ -1,5 +1,6 @@
 ---
 title: 监视非直接导入的文件 | 技巧
+description: "Rerun tests in watch mode when a file changes that the tests do not import, with `watchTriggerPatterns`."
 ---
 
 # 监视非直接导入的文件 {#watching-non-imported-files}

@@ -1,5 +1,6 @@
 ---
 title: 等待异步条件 | 技巧
+description: "Wait for a condition without `setTimeout`, with `expect.poll`, `vi.waitFor` and `vi.waitUntil`."
 ---
 
 # 等待异步条件 {#waiting-for-async-conditions}

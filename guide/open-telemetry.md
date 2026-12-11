@@ -1,8 +1,4 @@
-# Open Telemetry 支持 <Experimental /> {#open-telemetry-support}
-
-::: tip 功能反馈
-请将关于此功能反馈提交至 [GitHub Discussion](https://github.com/vitest-dev/vitest/discussions/9222)。
-:::
+# Open Telemetry 支持 {#open-telemetry-support}
 
 ::: tip 示例项目
 [GitHub](https://github.com/vitest-dev/vitest/tree/main/examples/opentelemetry)
@@ -16,7 +12,7 @@
 除非 Vitest 在关闭 [隔离](/config/isolate) 模式下运行，否则 OpenTelemetry 初始化会延长每个测试的启动时间。你可在 `vitest.worker.start` 中查看名为 `vitest.runtime.traces` 的追踪跨度。
 :::
 
-要在 Vitest 中使用 OpenTelemetry，需通过 [`experimental.openTelemetry.sdkPath`](/config/experimental#experimental-opentelemetry) 指定 SDK 模块路径，并将 `experimental.openTelemetry.enabled` 设为 `true`。Vitest 将自动为整个进程及每个独立测试工作线程添加监测。
+要在 Vitest 中使用 OpenTelemetry，需通过 [`openTelemetry.sdkPath`](/config/opentelemetry#opentelemetry-sdkpath) 指定 SDK 模块路径，并将 [`openTelemetry.enabled`](/config/opentelemetry#opentelemetry-enabled) 设为 `true`。Vitest 将自动为整个进程及每个独立测试工作线程添加监测。
 
 确保将 SDK 作为默认导出，以便 Vitest 在进程关闭前能刷新网络请求。注意 Vitest 不会自动调用 `start` 方法。
 
@@ -50,11 +46,9 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    experimental: {
-      openTelemetry: {
-        enabled: true,
-        sdkPath: './otel.js',
-      },
+    openTelemetry: {
+      enabled: true,
+      sdkPath: './otel.js',
     },
   },
 })
@@ -91,7 +85,7 @@ test('db connects properly', async () => {
 
 在 [浏览器模式](/guide/browser/) 下运行测试时，Vitest 会在 Node.js 和浏览器之间传播追踪上下文。Node.js 端的追踪信息（测试编排、浏览器驱动程序通信）无需额外配置即可获取。
 
-要从浏览器运行时捕获追踪，请通过 `browserSdkPath` 提供与浏览器兼容的 SDK：
+要从浏览器运行时捕获追踪，请通过 [`browserSdkPath`](/config/opentelemetry#opentelemetry-browsersdkpath) 提供与浏览器兼容的 SDK：
 
 ```shell
 npm i @opentelemetry/sdk-trace-web @opentelemetry/exporter-trace-otlp-proto
@@ -126,12 +120,10 @@ export default defineConfig({
       provider: 'playwright',
       instances: [{ browser: 'chromium' }],
     },
-    experimental: {
-      openTelemetry: {
-        enabled: true,
-        sdkPath: './otel.js',
-        browserSdkPath: './otel-browser.js',
-      },
+    openTelemetry: {
+      enabled: true,
+      sdkPath: './otel.js',
+      browserSdkPath: './otel-browser.js',
     },
   },
 })

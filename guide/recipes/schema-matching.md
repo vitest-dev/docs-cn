@@ -1,5 +1,6 @@
 ---
 title: Schema 驱动断言 | 技巧
+description: "Check values against a Zod, Valibot or ArkType schema with `expect.schemaMatching`."
 ---
 
 # Schema 驱动断言 {#schema-driven-assertions}

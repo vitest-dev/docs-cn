@@ -1,5 +1,6 @@
 ---
 title: 可取消的测试资源 | 技巧
+description: "Stop a `fetch`, a child process or a stream when Vitest cancels the test, with the `signal` of the test context."
 ---
 
 # 可取消的测试资源 {#cancellable-test-resources}
