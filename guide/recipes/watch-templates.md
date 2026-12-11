@@ -1,10 +1,6 @@
 ---
-<<<<<<< HEAD
 title: 监视非直接导入的文件 | 技巧
-=======
-title: Watching Non-Imported Files | Recipes
 description: "Rerun tests in watch mode when a file changes that the tests do not import, with `watchTriggerPatterns`."
->>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 监视非直接导入的文件 {#watching-non-imported-files}

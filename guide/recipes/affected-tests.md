@@ -3,6 +3,8 @@ title: Running Only Affected Tests | Recipes
 description: "Run only the tests that a change affects, with `--changed` or `--since-last-run`."
 ---
 
+<!-- TODO: translation -->
+
 # Running Only Affected Tests
 
 A full run of a large suite is the right check before a merge, but it is slow feedback for a small change. If you edited one module, only the tests that load that module can change their result. Vitest has two flags that select those tests. They differ in one question: changed compared to what?

@@ -1,10 +1,6 @@
 ---
-<<<<<<< HEAD
 title: 使用 vi.when 进行条件模拟 | 技巧
-=======
-title: Conditional Mocking with vi.when | Recipes
 description: "Return different values for different arguments of a mock with `vi.when`."
->>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 使用 vi.when 进行条件模拟 {#conditional-mocking-with-vi-when}

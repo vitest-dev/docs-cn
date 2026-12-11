@@ -239,16 +239,10 @@ export default ({ mode }: { mode: string }) => {
           },
 
           nav: [
-<<<<<<< HEAD
-            { text: '指南', link: '/guide/', activeMatch: '^/guide/' },
+            { text: '指南', link: '/guide/', activeMatch: '^/guide/(?!recipes/)' },
             { text: 'API', link: '/api/test', activeMatch: '^/api/' },
             { text: '配置', link: '/config/', activeMatch: '^/config/' },
-=======
-            { text: 'Guides', link: '/guide/', activeMatch: '^/guide/(?!recipes/)' },
-            { text: 'API', link: '/api/test', activeMatch: '^/api/' },
-            { text: 'Config', link: '/config/', activeMatch: '^/config/' },
-            { text: 'Recipes', link: '/guide/recipes/', activeMatch: '^/guide/recipes/' },
->>>>>>> 26408ede97baf08946344741d7158453935f2939
+            { text: '技巧', link: '/guide/recipes/', activeMatch: '^/guide/recipes/' },
             {
               text: '博客',
               link: '/blog',
@@ -311,25 +305,14 @@ export default ({ mode }: { mode: string }) => {
           sidebar: {
             '/config': [
               {
-<<<<<<< HEAD
+                text: '配置文件',
+                link: '/config/',
+              },
+              {
                 text: '配置索引',
                 collapsed: false,
                 items: [
                   {
-                    text: '配置 Vitest',
-                    link: '/config/',
-                  },
-                  {
-=======
-                text: 'Config File',
-                link: '/config/',
-              },
-              {
-                text: 'Config Reference',
-                collapsed: false,
-                items: [
-                  {
->>>>>>> 26408ede97baf08946344741d7158453935f2939
                     text: 'include',
                     link: '/config/include',
                   },
@@ -817,55 +800,55 @@ export default ({ mode }: { mode: string }) => {
                 collapsed: false,
                 items: [
                   {
-                    text: 'Database Transaction per Test',
+                    text: '一个测试对应一个数据库事务',
                     link: '/guide/recipes/db-transaction',
                   },
                   {
-                    text: 'Cancelling Long-Running Operations Gracefully',
+                    text: '优雅地取消长时间运行的操作',
                     link: '/guide/recipes/cancellable',
                   },
                   {
-                    text: 'Waiting for Async Conditions',
+                    text: '等待异步条件',
                     link: '/guide/recipes/wait-for',
                   },
                   {
-                    text: 'Type Narrowing in Tests',
+                    text: '在测试中收窄类型',
                     link: '/guide/recipes/type-narrowing',
                   },
                   {
-                    text: 'Custom Assertion Helpers',
+                    text: '自定义断言工具函数',
                     link: '/guide/recipes/custom-assertions',
                   },
                   {
-                    text: 'Watching Non-Imported Files',
+                    text: '监视非直接导入的文件',
                     link: '/guide/recipes/watch-templates',
                   },
                   {
-                    text: 'Extending Browser Locators',
+                    text: '扩展浏览器定位器',
                     link: '/guide/recipes/browser-locators',
                   },
                   {
-                    text: 'Schema-Driven Assertions',
+                    text: 'Schema 驱动断言',
                     link: '/guide/recipes/schema-matching',
                   },
                   {
-                    text: 'Auto-Cleanup with `using`',
+                    text: '使用 `using` 自动清理',
                     link: '/guide/recipes/explicit-resources',
                   },
                   {
-                    text: 'Conditional Mocking with `vi.when`',
+                    text: '使用 `vi.when` 进行条件模拟',
                     link: '/guide/recipes/conditional-mocking',
                   },
                   {
-                    text: 'Per-File Isolation Settings',
+                    text: '按文件配置隔离',
                     link: '/guide/recipes/disable-isolation',
                   },
                   {
-                    text: 'Parallel and Sequential Test Files',
+                    text: '并行和串行测试文件',
                     link: '/guide/recipes/parallel-sequential',
                   },
                   {
-                    text: 'Running Only Affected Tests',
+                    text: '仅运行受影响的测试',
                     link: '/guide/recipes/affected-tests',
                   },
                 ],
@@ -1163,76 +1146,9 @@ export default ({ mode }: { mode: string }) => {
                   },
                 ],
               },
-<<<<<<< HEAD
-              // Recipes — end-to-end patterns that solve a concrete problem by
-              // combining multiple features. Each entry is titled by the problem
-              // ("Database Transaction per Test"), not the feature. Add a recipe
-              // when a single feature page would over-explain, when the value
-              // comes from composition, or when users would search by intent
-              // rather than by API name.
-              {
-                text: '技巧',
-                collapsed: false,
-                items: [
-                  {
-                    text: '一个测试对应一个数据库事务',
-                    link: '/guide/recipes/db-transaction',
-                  },
-                  {
-                    text: '优雅地取消长时间运行的操作',
-                    link: '/guide/recipes/cancellable',
-                  },
-                  {
-                    text: '等待异步条件',
-                    link: '/guide/recipes/wait-for',
-                  },
-                  {
-                    text: '在测试中收窄类型',
-                    link: '/guide/recipes/type-narrowing',
-                  },
-                  {
-                    text: '自定义断言工具函数',
-                    link: '/guide/recipes/custom-assertions',
-                  },
-                  {
-                    text: '监视非直接导入的文件',
-                    link: '/guide/recipes/watch-templates',
-                  },
-                  {
-                    text: '扩展浏览器定位器',
-                    link: '/guide/recipes/browser-locators',
-                  },
-                  {
-                    text: 'Schema 驱动断言',
-                    link: '/guide/recipes/schema-matching',
-                  },
-                  {
-                    text: '使用 `using` 自动清理',
-                    link: '/guide/recipes/explicit-resources',
-                  },
-                  {
-                    text: '使用 `vi.when` 进行条件模拟',
-                    link: '/guide/recipes/conditional-mocking',
-                  },
-                  {
-                    text: '按文件配置隔离',
-                    link: '/guide/recipes/disable-isolation',
-                  },
-                  {
-                    text: '并行和串行测试文件',
-                    link: '/guide/recipes/parallel-sequential',
-                  },
-                  {
-                    text: 'Running Only Affected Tests',
-                    link: '/guide/recipes/affected-tests',
-                  },
-                ],
-              },
-=======
->>>>>>> 26408ede97baf08946344741d7158453935f2939
               {
                 text: '高级指南',
-                collapsed: true,
+                collapsed: false,
                 items: [
                   {
                     text: '快速开始',

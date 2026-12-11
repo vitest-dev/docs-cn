@@ -1,10 +1,6 @@
 ---
-<<<<<<< HEAD
 title: 使用 `using` 自动清理 | 技巧
-=======
-title: Auto-Cleanup with `using` | Recipes
 description: "Restore spies and mocks automatically at the end of a block with the `using` keyword."
->>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 使用 `using` 自动清理 {#auto-cleanup-with-using}

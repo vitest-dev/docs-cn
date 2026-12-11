@@ -1,10 +1,6 @@
 ---
-<<<<<<< HEAD
 title: 扩展浏览器定位器 | 技巧
-=======
-title: Extending Browser Locators | Recipes
 description: "Add your own locators for the parts of your app, with `locators.extend`."
->>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 领域定位器 {#domain-locators}

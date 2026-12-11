@@ -1,10 +1,6 @@
 ---
-<<<<<<< HEAD
 title: 可取消的测试资源 | 技巧
-=======
-title: Cancellable Test Resources | Recipes
 description: "Stop a `fetch`, a child process or a stream when Vitest cancels the test, with the `signal` of the test context."
->>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 可取消的测试资源 {#cancellable-test-resources}

@@ -1,10 +1,6 @@
 ---
-<<<<<<< HEAD
 title: 自定义断言工具函数 | 技巧
-=======
-title: Custom Assertion Helpers | Recipes
 description: "Write assertion helpers whose errors point at the test that called them, with `vi.defineHelper`."
->>>>>>> 26408ede97baf08946344741d7158453935f2939
 ---
 
 # 自定义断言工具函数 {#custom-assertion-helpers}
