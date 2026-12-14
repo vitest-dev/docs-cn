@@ -2,11 +2,11 @@
 outline: deep
 ---
 
-# 钩子 {#hooks}
+# hook {#hooks}
 
-这些函数允许你介入测试的生命周期，从而避免重复编写 setup 和 teardown 代码。它们作用于当前上下文：在顶层使用时作用于整个文件，在 `describe` 块内部使用时作用于当前测试套件。当 Vitest 作为 [类型检查器](/guide/testing-types) 运行时，这些钩子不会被调用。
+这些函数允许你介入测试的生命周期，从而避免重复编写 setup 和 teardown 代码。它们作用于当前上下文：在顶层使用时作用于整个文件，在 `describe` 块内部使用时作用于当前测试套件。当 Vitest 作为 [类型检查器](/guide/testing-types) 运行时，这些 hook 不会被调用。
 
-测试钩子默认按栈顺序调用（"after" 钩子会逆序执行），但你可以通过 [`sequence.hooks`](/config/sequence#sequence-hooks) 选项进行配置。
+测试 hook 默认按栈顺序调用（"after" hook 会逆序执行），但你可以通过 [`sequence.hooks`](/config/sequence#sequence-hooks) 选项进行配置。
 
 ## beforeEach
 
@@ -35,7 +35,7 @@ beforeEach(async () => {
 
 此处，`beforeEach` 确保每个测试都会添加用户。
 
-`beforeEach` 也可以返回一个可选的清理函数。这类似于 [`afterEach`](#aftereach)。唯一的区别是，它会在所有其他 `afterEach` 钩子之后执行：
+`beforeEach` 也可以返回一个可选的清理函数。这类似于 [`afterEach`](#aftereach)。唯一的区别是，它会在所有其他 `afterEach` hook 之后执行：
 
 ```ts
 import { beforeEach } from 'vitest'
@@ -44,7 +44,7 @@ beforeEach(async () => {
   // 在每次测试运行前调用一次
   await prepareSomething()
 
-  // 清理函数，在每次测试运行后调用一次，在 afterEach 钩子之后执行
+  // 清理函数，在每次测试运行后调用一次，在 afterEach hook 之后执行
   return async () => {
     await resetSomething()
   }
@@ -91,9 +91,7 @@ function beforeAll(
 注册一个回调函数，在当前测试套件中所有测试开始运行前调用一次。
 如果该函数返回 Promise，Vitest 会等待 Promise 解决后再运行测试。
 
-<!-- TODO: translation -->
-
-The second argument, `task`, is the current suite, or the file if the hook is at the top level of the file:
+第二个参数 `task` 指当前测试套件。如果 hook 定义在文件顶层，`task` 就指该文件。
 
 ```ts
 import { beforeAll, describe } from 'vitest'
@@ -118,7 +116,7 @@ beforeAll(async () => {
 
 此处，`beforeAll` 确保在测试运行前完成模拟数据的初始化。
 
-`beforeAll` 还可以返回一个可选的清理函数（等价于 [`afterAll`](#afterall)）。唯一区别在于该钩子会在所有其他 `afterAll` 钩子执行完毕后运行：
+`beforeAll` 还可以返回一个可选的清理函数（等价于 [`afterAll`](#afterall)）。唯一区别在于该 hook 会在所有其他 `afterAll` hook 执行完毕后运行：
 
 ```ts
 import { beforeAll } from 'vitest'
@@ -127,7 +125,7 @@ beforeAll(async () => {
   // 在所有测试运行之前调用一次
   await startMocking()
 
-  // 清理函数，在所有测试运行结束后调用一次，在所有 afterAll 钩子之后执行
+  // 清理函数，在所有测试运行结束后调用一次，在所有 afterAll hook之后执行
   return async () => {
     await stopMocking()
   }
@@ -146,9 +144,7 @@ function afterAll(
 注册一个回调函数，在当前测试套件中所有测试运行完毕后调用一次。
 如果该函数返回 Promise，Vitest 会等待 Promise 解决后再继续。
 
-<!-- TODO: translation -->
-
-The second argument, `task`, is the current suite, or the file if the hook is at the top level of the file.
+第二个参数 `task` 指当前测试套件。如果 hook 定义在文件顶层，`task` 就指该文件。
 
 你可以选择配置超时时间（毫秒），用于指定终止前的最长等待时间。默认为 10 秒，可通过 [`hookTimeout`](/config/hooktimeout) 全局配置。
 
@@ -176,7 +172,7 @@ function aroundEach(
 
 注册一个回调函数，包裹当前测试套件中的每个测试。回调接收一个 `runTest` 函数，**必须** 调用它来运行测试。
 
-`runTest()` 函数会依次执行 `beforeEach` 钩子、测试本身、测试中访问的 fixtures 以及 `afterEach` 钩子。在 `afterEach` 回调中访问的 fixtures 会在 `runTest()` 调用前初始化，并在 aroundEach 清理代码执行完毕后销毁，因此可以在 setup 和 teardown 阶段安全使用它们。
+`runTest()` 函数会依次执行 `beforeEach` hook、测试本身、测试中访问的 fixtures 以及 `afterEach` hook。在 `afterEach` 回调中访问的 fixtures 会在 `runTest()` 调用前初始化，并在 aroundEach 清理代码执行完毕后销毁，因此可以在 setup 和 teardown 阶段安全使用它们。
 
 ::: warning
 **必须** 在回调中调用 `runTest()`。如果未调用 `runTest()`，测试将报错失败。
@@ -214,12 +210,11 @@ beforeEach(async () => {
   }
 })
 ```
-
 :::
 
-### 多个钩子 {#multiple-hooks}
+### 多个 hook {#multiple-hooks}
 
-注册多个 `aroundEach` 钩子时，它们会相互嵌套。先注册的钩子是最外层的包裹：
+注册多个 `aroundEach` hook 时，它们会相互嵌套。先注册的 hook 是最外层的包裹：
 
 ```ts
 aroundEach(async (runTest) => {
@@ -251,7 +246,7 @@ import { aroundEach, test as base } from 'vitest'
 
 const test = base.extend<{ db: Database; user: User }>({
   db: async ({}, use) => {
-    // db 在 `aroundEach` 钩子之前创建
+    // db 在 `aroundEach` hook之前创建
     const db = await createTestDatabase()
     await use(db)
     await db.close()
@@ -288,14 +283,12 @@ function aroundAll(
 ): void
 ```
 
-<!-- TODO: translation -->
+注册一个回调函数，包裹当前测试套件中的所有测试。回调接收一个 `runSuite` 函数，**必须** 调用它来运行测试套件。第二个参数 `task` 指当前测试套件。如果 hook 定义在文件顶层，`task` 就指该文件。
 
-注册一个回调函数，包裹当前测试套件中的所有测试。回调接收一个 `runSuite` 函数，**必须** 调用它来运行测试套件。The third argument, `task`, is the current suite, or the file if the hook is at the top level of the file.
-
-`runSuite()` 函数会运行测试套件中的所有测试，包括 `beforeAll`/`afterAll`/`beforeEach`/`afterEach` `钩子、aroundEach` 钩子以及 fixtures。
+`runSuite()` 函数会运行测试套件中的所有测试，包括 `beforeAll`/`afterAll`/`beforeEach`/`afterEach` `hook、aroundEach` hook 以及 fixtures。
 
 ::: warning
-**必须** 在回调中调用 `runSuite()`。如果未调用 `runSuite()`，钩子将报错失败，测试套件中的所有测试都将被跳过。
+**必须** 在回调中调用 `runSuite()`。如果未调用 `runSuite()`，hook 将报错失败，测试套件中的所有测试都将被跳过。
 :::
 
 你可以选择配置超时时间（单位毫秒），用于指定终止前的最长等待时间。该超时分别作用于 setup 阶段（`runSuite()` 之前）和 teardown 阶段（`runSuite()` 之后）。默认为 10 秒，可通过 [`hookTimeout`](/config/hooktimeout) 全局配置。
@@ -333,12 +326,11 @@ beforeAll(async () => {
   }
 })
 ```
-
 :::
 
-### 多个钩子 {#multiple-hooks-1}
+### 多个 hook {#multiple-hooks-1}
 
-注册多个 `aroundAll` 钩子时，它们会相互嵌套。先注册的钩子是最外层的包裹：
+注册多个 `aroundAll` hook 时，它们会相互嵌套。先注册的 hook 是最外层的包裹：
 
 ```ts
 aroundAll(async (runSuite) => {
@@ -356,7 +348,7 @@ aroundAll(async (runSuite) => {
 // 输出顺序： outer before → inner before → tests → inner after → outer after
 ```
 
-每个测试套件都有其独立的 `aroundAll` 钩子。父测试套件的 `aroundAll` 会包裹子测试套件的执行：
+每个测试套件都有其独立的 `aroundAll` hook。父测试套件的 `aroundAll` 会包裹子测试套件的执行：
 
 ```ts
 import { AsyncLocalStorage } from 'node:async_hooks'
@@ -386,19 +378,17 @@ describe('nested', () => {
 
 ## Test Hooks
 
-Vitest 提供了一些可在 _测试执行期间_ 调用的钩子，用于在测试完成后清理状态。
+Vitest 提供了一些可在 _测试执行期间_ 调用的 hook，用于在测试完成后清理状态。
 
-<!-- TODO: translation -->
-
-The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `onTestFinished` and `onTestFailed` from the test context.
+在并发测试中，哪些情况下需要从测试上下文获取 `onTestFinished` 和 `onTestFailed`。详情参阅 [测试上下文指南](/guide/test-context#concurrent-tests)。
 
 ::: warning
-在测试体外调用这些钩子会报错。
+在测试体外调用这些 hook 会报错。
 :::
 
 ### onTestFinished {#ontestfinished}
 
-该钩子在测试运行完毕后始终会被调用。它在 `afterEach` 钩子之后调用，因为 `afterEach` 可能影响测试结果。与 `beforeEach` 和 `afterEach` 一样，它接收一个 `TestContext` 对象。
+该 hook 在测试运行完毕后始终会被调用。它在 `afterEach` hook 之后调用，因为 `afterEach` 可能影响测试结果。与 `beforeEach` 和 `afterEach` 一样，它接收一个 `TestContext` 对象。
 
 ```ts {1,5}
 import { onTestFinished, test } from 'vitest'
@@ -410,7 +400,7 @@ test('performs a query', () => {
 })
 ```
 
-适用于该钩子封装可复用逻辑时：
+适用于该 hook 封装可复用逻辑时：
 
 ```ts
 // 可以放在单独的文件中
@@ -450,12 +440,12 @@ test('performs a query', () => {
 ```
 
 ::: tip
-该钩子始终按逆序调用，不受 [`sequence.hooks`](/config/sequence#sequence-hooks) 选项影响。
+该 hook 始终按逆序调用，不受 [`sequence.hooks`](/config/sequence#sequence-hooks) 选项影响。
 :::
 
 ### onTestFailed
 
-该钩子仅在测试失败后调用。它在 `afterEach` 钩子之后调用，因为 `afterEach` 可能影响测试结果。与 `beforeEach` 和 `afterEach` 一样，它接收一个 `TestContext` 对象。适用于调试场景。
+该 hook 仅在测试失败后调用。它在 `afterEach` hook 之后调用，因为 `afterEach` 可能影响测试结果。与 `beforeEach` 和 `afterEach` 一样，它接收一个 `TestContext` 对象。适用于调试场景。
 
 ```ts {1,5-7}
 import { onTestFailed, test } from 'vitest'
