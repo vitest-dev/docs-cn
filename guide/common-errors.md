@@ -47,13 +47,12 @@ export default defineConfig({
 当 NodeJS 的 `fetch` 与 [`pool: 'threads'`](/config/pool#threads) 一起使用时，可能会出现此错误。详情请参阅 [#3077](https://github.com/vitest-dev/vitest/issues/3077)。
 
 默认的 [`pool: 'forks'`](/config/pool#forks) 不存在此问题。如果你已显式设置 `pool: 'threads'`，切换回 `'forks'` 或使用 [`'vmForks'`](/config/pool#vmforks) 即可解决。
-<!-- TODO: translation -->
 
-## Project Working Directory Does Not Change
+## 项目配置不会改变进程的工作目录 {#project-working-directory-does-not-change}
 
-In a [multi-project run](/guide/projects), `process.cwd()` in project config files and tests returns the directory where Vitest was started by default. A project's [`root`](/config/root) controls where Vitest looks for its files, but it does not change the process working directory. Vite plugins can read the project root from the resolved Vite config's `root` property.
+在运行 [多项目](/guide/projects) 时，项目配置文件和测试里的 `process.cwd()` 默认返回启动 Vitest 时所在的目录。项目的 [`root`](/config/root) 决定 Vitest 从哪个目录查找该项目的文件，但不会改变进程的工作目录。Vite 插件可以从解析后的 Vite 配置的 `root` 属性中读取项目根目录。
 
-If your tests need `process.cwd()` to point to the project directory, use the [`forks` pool](/config/pool#forks) and a project-specific [`setupFiles`](/config/setupfiles) file:
+如果测试需要让 `process.cwd()` 指向项目目录，请使用 [`forks` 池](/config/pool#forks)，并通过 [`setupFiles`](/config/setupfiles) 为改项目指定一个初始化文件：
 
 ```ts [packages/lib1/vitest.config.ts]
 import { defineProject } from 'vitest/config'
@@ -134,7 +133,6 @@ Vitest 遵循 Vite 的配置约定：
 在这些情况下，原生模块可能不是为多线程安全而构建的。在解决方案中，你可以切换到 `pool: 'forks'`，它在多个 `node:child_process` 而不是多个 `node:worker_threads` 中运行测试用例。
 
 ::: code-group
-
 ```ts [vitest.config.js]
 import { defineConfig } from 'vitest/config'
 
@@ -148,7 +146,6 @@ export default defineConfig({
 ```bash [CLI]
 vitest --pool=forks
 ```
-
 :::
 
 ## Worker 线程中的时区不会更改 {#time-zone-does-not-change-in-worker-threads}
@@ -163,7 +160,6 @@ new Date('2026-01-01T00:00:00Z').getHours() // forks 中为 9，threads 中不�
 请在工作线程启动前设置时区。可以使用 shell、配置文件或 [`globalSetup`](/config/globalsetup) 进行设置；这些方式均在主进程中执行，因此适用于所有 pool。
 
 ::: code-group
-
 ```bash [CLI]
 TZ=Asia/Tokyo vitest
 ```
@@ -181,7 +177,6 @@ export default function () {
   process.env.TZ = 'Asia/Tokyo'
 }
 ```
-
 :::
 
 如果测试需要在运行时使用不同的时区，请使用 `pool: 'forks'` 或 `pool: 'vmForks'`，这两种 pool 中的每个工作线程都是独立进程；或者向 `Intl.DateTimeFormat` 传递 `timeZone` 选项，而不是修改 `TZ`。
@@ -280,9 +275,7 @@ export default defineConfig({
 })
 ```
 
-<!-- TODO: translation -->
-
-However, Vitest matches these patterns against the full file path of each module, not the package name as Vite does. So an anchored regular expression like `/^@scope\/pkg/` never matches in Vitest. A plain string like `'pkg'` also matches every package whose name starts with it, such as `pkg-utils`.
+不过，Vitest 会把这些模式与每个模块的完整文件路径进行匹配，，而 Vite 用的是包名。因此，像 `/^@scope\/pkg/` 这样带有起始锚点的正则表达式在 Vitest 中永远不会匹配。普通字符串 `'pkg'` 也会匹配所有包名以 `'pkg'` 开头的包，例如 `pkg-utils`。
 
 ## 不完全支持 CommonJS 源码 {#commonjs-source-code-is-not-fully-supported}
 
