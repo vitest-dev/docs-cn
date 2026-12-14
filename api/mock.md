@@ -53,8 +53,8 @@ fn.length // == 2
 以下类型中的自定义函数实现使用泛型 `<T>` 进行标记。
 :::
 
-::: warning Class Support {#class-support}
-The `mockReturnValue`, `mockReturnValueOnce`, `mockResolvedValue`, `mockResolvedValueOnce`, `mockRejectedValue` and `mockRejectedValueOnce` methods cannot be used when the mock is called with the `new` keyword. Class constructors have [unintuitive behaviour](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor) regarding the return value:
+::: warning 支持 Class {#class-support}
+当模拟函数通过 `new` 关键字调用时，不能使用 `mockReturnValue`、`mockReturnValueOnce`、`mockResolvedValue`、`mockResolvedValueOnce`、`mockRejectedValue` 和 `mockRejectedValueOnce` 这几个方法。类构造函数在返回值方面有 [反直觉的行为](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor)：
 
 ```ts {2,7}
 const CorrectDogClass = vi.fn(class {
@@ -101,7 +101,7 @@ mock.mockImplementation(class {
 function getMockImplementation(): T | undefined
 ```
 
-若存在 mock 实现，则返回其当前版本；否则返回空值。If an implementation was queued with [`mockImplementationOnce`](#mockimplementationonce), it returns the first queued implementation instead.
+若存在 mock 实现，则返回其当前版本；否则返回空值。如果通过 [`mockImplementationOnce`](#mockimplementationonce) 实现加入队列，则返回队列中的第一个实现
 
 如果 mock 对象是使用 [`vi.fn`](/api/vi#vi-fn) 创建的，它将使用提供的方法作为模拟实现。
 
@@ -678,7 +678,7 @@ type MockProcedureContext<T> = T extends new (...args: any[]) => any
 const contexts: MockProcedureContext<T>[]
 ```
 
-这个属性是一个数组，包含了在每次调用模拟函数时使用的 `this` 值。If the mock was called with the `new` keyword, the value is the same as in [`mock.instances`](#mock-instances).
+这个属性是一个数组，包含了在每次调用模拟函数时使用的 `this` 值。如果模拟函数是通过 `new` 关键字调用的，那么该值就与 [`mock.instances`](#mock-instances) 中的值相同。
 
 ```js
 const fn = vi.fn()
@@ -697,9 +697,7 @@ fn.mock.contexts[1] === context
 const instances: MockProcedureContext<T>[]
 ```
 
-<!-- TODO: translation -->
-
-This property is an array with one value for each call to the mock function. If the mock was called with the `new` keyword, the value is the object that `new` returned, or `undefined` if the constructor threw an error. Otherwise, the value is the context (`this`) of the call, the same as in [`mock.contexts`](#mock-contexts).
+该属性是一个数组，每次调用模拟函数都对应其中一个值。如果模拟函数是通过 `new` 关键字调用的，这个值就是 `new` 返回的对象；如果构造函数抛出了错误，则为 `undefined`。否则，这个值就是该次调用的上下文（`this`），与 [`mock.contexts`](#mock-contexts) 中的相同。
 
 ```js
 const MyClass = vi.fn()
