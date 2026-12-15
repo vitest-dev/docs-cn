@@ -95,9 +95,7 @@ describe.concurrent('suite', () => {
 
 了解更多信息 [API 索引](/api/test#test-concurrent)
 
-<!-- TODO: translation -->
-
-The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` and hooks from the test context.
+如果你正在在写并发测试，可以查阅 [测试上下文](/guide/test-context#concurrent-tests) 指南，了解哪些情况下需要使用测试上下文提供的 `expect` 和 hook 函数。
 
 ## 快照 {#snapshot}
 
@@ -141,7 +139,6 @@ expect(fn.mock.results[1].value).toBe('world')
 Vitest 支持 [happy-dom](https://github.com/capricorn86/happy-dom) 或 [jsdom](https://github.com/jsdom/jsdom) 来模拟 DOM 和浏览器 API。Vitest 并不内置它们，所以你可能需要安装：
 
 ::: code-group
-
 ```bash [happy-dom]
 $ npm i -D happy-dom
 ```
@@ -149,7 +146,6 @@ $ npm i -D happy-dom
 ```bash [jsdom]
 $ npm i -D jsdom
 ```
-
 :::
 
 然后，更改 `environment` 配置文件中的选项：
@@ -219,11 +215,10 @@ if (import.meta.vitest) {
 ```
 
 了解更多信息 [源码内联测试](/guide/in-source)
-<!-- TODO: translation -->
 
 ## 基准测试 {#benchmarking}
 
-You can run benchmark tests with the [`bench`](/api/test#bench) fixture from the [test context](/guide/test-context#bench) via [Tinybench](https://github.com/tinylibs/tinybench) to compare performance results.
+你可以通过 [Tinybench](https://github.com/tinylibs/tinybench) 使用 [测试上下文](/guide/test-context#bench) 中的 [`bench`](/api/test#bench) fixture 来运行基准测试，以比较性能结果。
 
 ```ts [sort.bench.ts]
 import { test } from 'vitest'
@@ -246,7 +241,7 @@ test('sort', async ({ bench }) => {
 })
 ```
 
-Learn more at [Benchmarking](/guide/benchmarking).
+详情请参阅 [基准测试](/guide/benchmarking)。
 
 <img alt="Benchmark report" img-dark src="https://github.com/vitest-dev/vitest/assets/4232207/6f0383ea-38ba-4f14-8a05-ab243afea01d">
 <img alt="Benchmark report" img-light src="https://github.com/vitest-dev/vitest/assets/4232207/efbcb427-ecf1-4882-88de-210cd73415f6">
@@ -303,7 +298,6 @@ export default defineConfig(({ mode }) => ({
 你可以通过手动捕获这些错误来禁用此行为。Vitest 会认为回调已由你处理，不会再报告该错误。
 
 ::: code-group
-
 ```ts [setup.node.js]
 // 在 Node.js
 process.on('unhandledRejection', () => {
@@ -325,7 +319,6 @@ window.addEventListener('unhandledrejection', () => {
   // 你自己的处理程序
 })
 ```
-
 :::
 
 或者，你也可以使用 [`dangerouslyIgnoreUnhandledErrors`](/config/dangerouslyignoreunhandlederrors) 选项来忽略报告的错误。Vitest 仍会报告它们，但它们不会影响测试结果（退出码不会改变）。

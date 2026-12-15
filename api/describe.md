@@ -230,9 +230,7 @@ describe.only.concurrent(/* ... */) // 或 describe.concurrent.only(/* ... */)
 describe.todo.concurrent(/* ... */) // 或 describe.concurrent.todo(/* ... */)
 ```
 
-<!-- TODO: translation -->
-
-The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` and hooks from the test context.
+[测试上下文指南](/guide/test-context#concurrent-tests) 说明了并发测试，在什么时候需要使用测试上下文中的 `expect` 和钩子。
 
 ```ts
 describe.concurrent('suite', () => {
@@ -272,7 +270,7 @@ describe.shuffle('suite', () => {
     test('in order 5.2', async () => { /* ... */ })
   })
 })
-// the order depends on the `seed` option (a new random seed on every run by default)
+// 顺序取决于 `seed` 选项（默认每次运行都会生成新的随机种子）
 ```
 
 `.skip`, `.only`, and `.todo` works with random suites.

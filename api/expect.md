@@ -396,9 +396,7 @@ test('getApplesCount has some unusual side effects...', () => {
 
 - **类型:** `(sample: Array<any> | Set<any>) => any`
 
-<!-- TODO: translation -->
-
-`toBeOneOf` 断言一个值是否与提供的数组或集合中的任意一个值相匹配。Values are compared with the same deep equality as [`toEqual`](#toequal).
+`toBeOneOf` 断言一个值是否与提供的数组或集合中的任意一个值相匹配。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 ::: warning 实验性功能
 提供 `Set` 是一个实验性功能，可能会在未来版本中发生变化。
@@ -1309,9 +1307,7 @@ test('spy function returns a value two times', () => {
 
 - **类型:** `(returnValue: any) => Awaitable<void>`
 
-<!-- TODO: translation -->
-
-我们可以调用这个断言来检查函数是否至少一次成功返回了带有特定参数的值。需要将一个 spy 函数传递给 `expect`。Values are compared with the same deep equality as [`toEqual`](#toequal).
+我们可以调用这个断言来检查函数是否至少一次成功返回了带有特定参数的值。需要将一个 spy 函数传递给 `expect`。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 ```ts
 import { expect, test, vi } from 'vitest'
@@ -1329,9 +1325,7 @@ test('spy function returns a product', () => {
 
 - **类型:** `(returnValue: any) => Awaitable<void>`
 
-<!-- TODO: translation -->
-
-我们可以使用这个断言来检查函数在最后一次被调用时是否成功返回了特定的值。需要将一个 spy 函数传递给 `expect`。Values are compared with the same deep equality as [`toEqual`](#toequal).
+我们可以使用这个断言来检查函数在最后一次被调用时是否成功返回了特定的值。需要将一个 spy 函数传递给 `expect`。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 ```ts
 import { expect, test, vi } from 'vitest'
@@ -1350,9 +1344,7 @@ test('spy function returns bananas on a last call', () => {
 
 - **类型:** `(time: number, returnValue: any) => Awaitable<void>`
 
-<!-- TODO: translation -->
-
-我们可以调用这个断言来检查函数是否在特定的调用中成功返回了带有特定参数的值。需要将一个 spy 函数传递给 `expect`。Values are compared with the same deep equality as [`toEqual`](#toequal).
+我们可以调用这个断言来检查函数是否在特定的调用中成功返回了带有特定参数的值。需要将一个 spy 函数传递给 `expect`。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 计数从 1 开始。因此，要检查第二个条目，你需要写 `.toHaveNthReturnedWith(2, ...)`。
 
@@ -1420,9 +1412,7 @@ test('spy function resolved a value two times', async () => {
 
 - **类型:** `(returnValue: any) => Awaitable<void>`
 
-<!-- TODO: translation -->
-
-你可以调用此断言来检查函数是否至少成功解析过一次某个值。需要将 spy 函数传递给 `expect`。Values are compared with the same deep equality as [`toEqual`](#toequal).
+你可以调用此断言来检查函数是否至少成功解析过一次某个值。需要将 spy 函数传递给 `expect`。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 如果函数返回了一个 promise，但尚未 resolved，则将会失败。
 
@@ -1442,9 +1432,7 @@ test('spy function resolved a product', async () => {
 
 - **类型:** `(returnValue: any) => Awaitable<void>`
 
-<!-- TODO: translation -->
-
-你可以调用此断言来检查函数在上次调用时是否已成功解析某个值。需要将 spy 函数传递给 `expect`。Values are compared with the same deep equality as [`toEqual`](#toequal).
+你可以调用此断言来检查函数在上次调用时是否已成功解析某个值。需要将 spy 函数传递给 `expect`。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 如果函数返回了一个 promise，但尚未 resolved，则将会失败。
 
@@ -1465,9 +1453,7 @@ test('spy function resolves bananas on a last call', async () => {
 
 - **类型:** `(time: number, returnValue: any) => Awaitable<void>`
 
-<!-- TODO: translation -->
-
-你可以调用此断言来检查函数在特定调用中是否成功解析了某个值。需要将一个 spy 函数传递给 `expect`。Values are compared with the same deep equality as [`toEqual`](#toequal).
+你可以调用此断言来检查函数在特定调用中是否成功解析了某个值。需要将一个 spy 函数传递给 `expect`。比较值时，使用了与 [`toEqual`](#toequal) 相同的深度相等规则。
 
 如果函数返回了一个 promise，但尚未 resolved，则将会失败。
 

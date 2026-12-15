@@ -9,9 +9,7 @@ Vitest 有两个层级的并行机制：它可以同时运行多个 _测试文�
 
 ## 文件级并行 {#file-parallelism}
 
-<!-- TODO: translation -->
-
-默认情况下，Vitest 会在多个 worker 中并行运行测试文件。每个文件都拥有独立的隔离环境，因此不同文件中的测试不会相互干扰。However, in [Browser Mode](/guide/browser/), browser storage such as cookies and `localStorage` can be shared between test files (see [`contextOptions`](/config/browser/playwright#contextoptions)).
+默认情况下，Vitest 会在多个 worker 中并行运行测试文件。每个文件都拥有独立的隔离环境，因此不同文件中的测试不会相互干扰。不过，在 [浏览器模式](/guide/browser/) 下，cookie 和 `localStorage` 等浏览器存储可能会在不同测试文件之间共享（参见 [`contextOptions`](/config/browser/playwright#contextoptions)）。
 
 Vitest 创建 worker 的机制取决于配置的 [`pool`](/config/pool)：
 
@@ -60,7 +58,6 @@ test.concurrent('the second test', () => {
   expect(2).toBe(2)
 })
 ```
-
 :::
 
 你也可以将 `concurrent` 应用于整个测试套件：

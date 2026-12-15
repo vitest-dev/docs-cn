@@ -169,9 +169,7 @@ export default defineProject({
 })
 ```
 
-<!-- TODO: translation -->
-
-By default, `process.cwd()` in every project's tests returns the directory where Vitest was started, even if the project has a different root. See [Project Working Directory Does Not Change](/guide/common-errors#project-working-directory-does-not-change) for details and a workaround.
+默认情况下，每个项目测试中的 `process.cwd()` 都返回启动 Vitest 时所在的目录，即使该项目的 root 与之不同。详情和解决办法见 [项目配置不会改变进程的工作目录](/guide/common-errors#project-working-directory-does-not-change)。
 
 ## 运行测试 {#running-tests}
 
@@ -188,7 +186,6 @@ By default, `process.cwd()` in every project's tests returns the directory where
 然后使用包管理器运行测试：
 
 ::: code-group
-
 ```bash [npm]
 npm run test
 ```
@@ -208,13 +205,11 @@ bun run test
 ```bash [vlt]
 vlt run test
 ```
-
 :::
 
 如果只想运行某个单独项目中的测试，可以使用 `--project` CLI 选项：
 
 ::: code-group
-
 ```bash [npm]
 npm run test --project e2e
 ```
@@ -234,14 +229,12 @@ bun run test --project e2e
 ```bash [vlt]
 vlt run test --project e2e
 ```
-
 :::
 
 :::: tip
 CLI 选项 `--project` 可以多次使用，以筛选多个项目：
 
 ::: code-group
-
 ```bash [npm]
 npm run test --project e2e --project unit
 ```
@@ -261,7 +254,6 @@ bun run test --project e2e --project unit
 ```bash [vlt]
 vlt run test --project e2e --project unit
 ```
-
 :::
 ::::
 
@@ -432,8 +424,6 @@ export default defineProject({
 ```bash
 DEBUG=vitest:projects vitest
 ```
-
-Vitest will log how every project was resolved: which files a glob pattern matched, how browser instances and benchmark projects were expanded, why a project was dropped by the `--project` filter, and whether a project creates its own Vite server or [shares one](/config/sharedviteserver) with another project:
 
 Vitest 将记录每个项目是如何解析的：哪些文件匹配了 glob 模式、浏览器实例和基准测试项目是如何展开的、某个项目为何被 `--project` 过滤器排除，以及一个项目是创建自己的 Vite 服务器，还是与另一个项目 [共享服务器](/config/sharedviteserver)：
 
