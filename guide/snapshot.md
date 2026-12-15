@@ -41,9 +41,7 @@ exports['toUpperCase 1'] = '"FOOBAR"'
 
 Vitest 会存储接收值的序列化表示。快照渲染功能由 [`@vitest/pretty-format`](https://npmx.dev/package/@vitest/pretty-format) 提供支持。通过 [`snapshotFormat`](/config/snapshotformat) 可配置 Vitest 中的通用快照格式化行为。如需进一步定制，你可实现自己的 [自定义序列化器](#custom-serializer) 或 [自定义快照匹配器](#custom-snapshot-matchers)。
 
-<!-- TODO: translation -->
-
-The [Test Context guide](/guide/test-context#concurrent-tests) explains when concurrent tests need `expect` from the test context for snapshots.
+[测试上下文指南](/guide/test-context#concurrent-tests) 说明了并发测试，在什么时候需要使用测试上下文中的 `expect` 和钩子。
 
 同样，你可以使用 [`toMatchInlineSnapshot()`](/api/expect#tomatchinlinesnapshot) 将内联快照存储在测试文件中。
 
@@ -191,7 +189,7 @@ export default {
     return `Pretty foo: ${printer(val.foo, config, indentation, depth, refs)}`
   },
   test(val) {
-    return val && Object.prototype.hasOwnProperty.call(val, 'foo')
+    return val && Object.hasOwn(val, 'foo')
   },
 } satisfies SnapshotSerializer
 ```
