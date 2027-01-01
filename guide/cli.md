@@ -116,7 +116,17 @@ vitest list filename.spec.ts -t="some-test" --json=./file.json
 
 如果 `--json` 参数没有接收到值，它将把 JSON 输出到 stdout 中。
 
+<<<<<<< HEAD
 你还可以传递 `--filesOnly` 参数来仅打印测试文件：
+=======
+The path must end with `.json`. When printing to stdout, put file filters before the flag, otherwise the filter is treated as the output path and Vitest throws an error:
+
+```bash
+vitest list filename.spec.ts --json
+```
+
+You also can pass down `--filesOnly` flag to print the test files only:
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ```bash
 vitest list --filesOnly
@@ -314,16 +324,26 @@ The flag can be combined with other filters. For example, `vitest run --last-fai
 
 The run uses the [seed](/config/seed) of the run in which the tests failed, so a failure that depends on the seed fails again.
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 ### replay-seed <Version type="experimental">5.2.0</Version> {#replay-seed}
+=======
+### replay-seed <Version>5.2.0</Version> {#replay-seed}
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 - **Type:** `string`
 
-Runs each selected test 1 time with this seed of [`context.random`](/api/random) and [`vi.useFakeRandom`](/api/vi#vi-usefakerandom). The seed has 16 hexadecimal digits. If a test fails, Vitest prints the seed and a command with this flag:
+Runs each selected test once with this seed of [`context.random`](/api/random) and [`vi.useFakeRandom`](/api/vi#vi-usefakerandom). The seed has 16 hexadecimal digits. If a test fails, Vitest prints the seed and a command with this flag:
 
 ```sh
 vitest run src/raft.test.ts -t '^log entries are never lost$' --seed 158412337095872 --replay-seed 3fa2c9e1b07d5a44
 ```
 
-Use it together with the [`--seed`](/config/seed) of the failed run, because values outside the test, for example in `beforeAll` hooks, come from it. A test with [`repeats`](/api/test#repeats) runs only 1 time. See [Seeded Tests](/guide/seeded-tests#replay-a-seed).
+::: warning
+Note that `replay-seed` is the seed of a single test, not a global `seed`.
+
+Use it together with the [`--seed`](/config/seed) of the failed run, because values outside the test, for example in `beforeAll` hooks, come from it. A test with [`repeats`](/api/test#repeats) runs only once. See [Seeded Tests](/guide/seeded-tests/failed-seeds#replay-a-seed).
+:::
+
+After [shrinking](/guide/seeded-tests/shrinking), the replay command has the seed and the [tape](/guide/seeded-tests/kept-seeds#seeds) of the shrunk input: `--replay-seed <seed>:<tape>`. The test then runs the shrunk input once, and does not shrink it again. If the test reads more random values than the tape has, the rest come from the seed.

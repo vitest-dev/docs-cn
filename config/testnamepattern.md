@@ -36,6 +36,8 @@ describe('math', () => {
 })
 ```
 
+If no test matches the pattern, Vitest prints the test names that look similar and exits with code 1, unless [`passWithNoTests`](/config/passwithnotests) is set. With [`--shard`](/guide/cli#shard), Vitest only prints the message, because the matching tests can be in another shard.
+
 ::: warning
 在 Vitest 5 之前，为了与 Jest 保持一致，名称中的各部分使用单个空格连接（`math adds`）。详情请参阅 [迁移指南](/guide/migration/#vitest-5)。
 :::

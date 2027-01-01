@@ -15,4 +15,4 @@ outline: deep
 
 <!-- TODO: translation -->
 
-The failure that reaches the limit also stops the next [repeats](/api/test#repeats) of its test.
+The failure that reaches the limit also stops the next [repeats](/api/test#repeats) of its test and [shrinking](/guide/seeded-tests/shrinking).

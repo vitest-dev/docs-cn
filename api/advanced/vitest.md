@@ -676,10 +676,10 @@ function clearCache(): Promise<void>
 
 This was available since Vitest 4.0.11 as experimental `experimental_clearCache` method.
 
-## experimental_getSourceModuleDiagnostic <Version type="experimental">4.0.15</Version> <Experimental /> {#getsourcemodulediagnostic}
+## getSourceModuleDiagnostic <Version>5.2.0</Version> {#getsourcemodulediagnostic}
 
 ```ts
-export function experimental_getSourceModuleDiagnostic(
+function getSourceModuleDiagnostic(
   moduleId: string,
   testModule?: TestModule,
 ): Promise<SourceModuleDiagnostic>
@@ -733,6 +733,8 @@ export interface SourceModuleDiagnostic {
 ::: warning
 [浏览器模式](/guide/browser/) 暂不支持。
 :::
+
+This was available since Vitest 4.0.15 as experimental `experimental_getSourceModuleDiagnostic` method.
 
 ## createReport <Version>5.0.0</Version> {#createreport}
 

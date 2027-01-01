@@ -268,7 +268,35 @@ test('my types work properly', () => {
 })
 ```
 
+<<<<<<< HEAD
 ## 分片 {#sharding}
+=======
+## Seeded Tests {#seeded-tests}
+
+A test can get its random values, and the start time of fake timers, from a [seed](/guide/seeded-tests/). Each run tests new values, and Vitest prints a command that runs a failed seed again.
+
+::: code-group
+
+```ts [src/queue.test.ts]
+import { expect, test } from 'vitest'
+import { enqueue } from './queue.js'
+
+test('the queue keeps every job', { repeats: 99 }, ({ random }) => {
+  const jobs = random.many('jobs', () => random.int(0, 1000))
+  expect(enqueue(jobs)).toEqual(jobs)
+})
+```
+
+```js [src/queue.js]
+export function enqueue(jobs) {
+  return jobs.filter(size => size <= 500)
+}
+```
+
+:::
+
+## Sharding
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 使用 [`--shard`](/guide/cli#shard) 和 [`--reporter=blob`](/guide/reporters#blob-reporter) 参数在不同的计算机上运行测试。可以使用 `--merge-reports` 命令在 CI 管道的末尾合并所有测试结果：
 

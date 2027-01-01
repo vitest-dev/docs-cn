@@ -17,10 +17,14 @@ Vitest 提供了多种过滤测试的方式：可以通过命令行、在测试�
 vitest utils.test.ts -t "handles empty input"
 ```
 
+<<<<<<< HEAD
 另外，你也可以使用 [`--experimental.preParse`](/config/experimental#experimental-preparse) 参数。它会通过解析测试文件来发现测试名称，而不需要完整执行这些文件：
+=======
+Alternatively, you can use the [`--preParse`](/config/preparse) flag, which parses test files to discover test names without fully executing them:
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ```bash
-vitest --experimental.preParse -t "handles empty input"
+vitest --preParse -t "handles empty input"
 ```
 
 :::
@@ -59,7 +63,13 @@ vitest utils -t "handles empty input"
 
 这仅运行匹配 `utils` 的文件中名称匹配 `"handles empty input"` 的测试。
 
+<<<<<<< HEAD
 ## 按行号过滤 {#filtering-by-line-number}
+=======
+If no test matches the pattern, Vitest suggests similar test names and exits with code 1. Use [`--passWithNoTests`](/config/passwithnotests) to exit with code 0 instead, for example when you run the same command in every package of a monorepo.
+
+## Filtering by Line Number
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 当你在编辑器里查看某个具体测试时，通常只想运行那 _一个测试_。你可以直接指定对应的行号：
 
