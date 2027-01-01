@@ -121,17 +121,19 @@ test('formatter works', () => {
 
 ## 文件导入 {#file-import}
 
+<<<<<<< HEAD
 有些模块加载时间较长。要识别哪些模块最慢，请在配置中启用 [`experimental.importDurations`](/config/experimental#experimental-importdurations)：
+=======
+Some modules just take a long time to load. To identify which modules are the slowest, enable [`importDurations`](/config/importdurations) in your configuration:
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ```ts [vitest.config.ts]
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    experimental: {
-      importDurations: {
-        print: true,
-      },
+    importDurations: {
+      print: true,
     },
   },
 })
@@ -148,10 +150,14 @@ date-fns/index.js          500ms    500ms [████████████�
 src/utils/helpers.ts        10ms    120ms [████████░░░░░░░░░░░░]
 ```
 
+<<<<<<< HEAD
 你也可以在不更改配置的情况下，在 CLI 传递 `--experimental.importDurations.print` 参数：
+=======
+You can also use `--importDurations.print` from the CLI without changing your configuration:
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ```bash
-vitest --experimental.importDurations.print
+vitest --importDurations.print
 ```
 
 一旦识别出慢速模块，有几种策略可以加速导入：

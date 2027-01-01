@@ -11,9 +11,15 @@ outline: deep
 
 在 watch 模式下，Vitest 会将所有转换后的文件缓存在内存中，从而加快重新运行测试的速度。但测试运行结束后，这些缓存便会被丢弃。此选项默认会将转换后的模块持久化到文件系统中，以便在后续重新运行测试时复用，甚至可以在不同的 Vitest 进程之间共享。
 
+<<<<<<< HEAD
 工作区中的所有项目共用一个缓存目录。默认情况下，该目录位于工作区根目录的 `node_modules` 中，因此重新安装依赖项时，缓存也会随之失效。你可以通过 [`fsModuleCachePath`](/config/fsmodulecachepath) 更改缓存目录，也可以运行 [`vitest --clearCache`](/guide/cli#clearcache) 删除缓存。
 
 <!-- TODO: translation -->
+=======
+A single cache directory is shared by every project in the workspace. By default it lives in `node_modules` at the workspace root; use [`fsModuleCachePath`](/config/fsmodulecachepath) to change its location. You can delete the cache by running [`vitest --clearCache`](/guide/cli#clearcache).
+
+Inside the cache directory, Vitest keeps the modules in a separate folder for every lockfile (`node_modules/.package-lock.json`, `node_modules/.pnpm/lock.yaml`, `bun.lock` and so on), so packages with their own lockfile do not remove each other's modules. The folder is named after the location and the content of the lockfile, for example `3f9c1a20-fb1a696e`. When the lockfile changes, Vitest removes the folder of its previous content before running the tests.
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 If the config and the CLI do not set this option, Vitest reads it from the `VITEST_FS_MODULE_CACHE` environment variable. Set it to `false` to disable the cache without changing the project:
 
@@ -55,9 +61,9 @@ DEBUG=vitest:cache:fs vitest --fsModuleCache
 
 ## Manifest {#manifest}
 
-After every test run, each project writes a `_manifest-<project>-<hash>.json` file into the cache directory, next to the cached modules. `<project>` is the [project name](/config/name), or the name of the project's root folder if the project has no name. The manifest is grouped by Vite environment. `modules` maps the URL of every cached module to the name of its cache file in that directory. `externalized` maps the URL of every [externalized](/config/server#server-deps-external) dependency to the file that Node imports without a transform:
+After every test run, each project writes a `_manifest-<project>-<hash>.json` file into the lockfile folder of the cache directory, next to the cached modules. `<project>` is the [project name](/config/name), or the name of the project's root folder if the project has no name. The manifest is grouped by Vite environment. `modules` maps the URL of every cached module to the name of its cache file in that directory. `externalized` maps the URL of every [externalized](/config/server#server-deps-external) dependency to the file that Node imports without a transform:
 
-```json [node_modules/.vitest-cache/_manifest-app-1a2b3c4d.json]
+```json [node_modules/.vitest-cache/3f9c1a20-fb1a696e/_manifest-app-1a2b3c4d.json]
 {
   "name": "",
   "root": "/projects/app",

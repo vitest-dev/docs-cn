@@ -26,6 +26,8 @@ npx vitest --sequence.shuffle --seed=1000
 
 如果指定了 [`sequence.groupOrder`](#sequence-grouporder)，该排序器会针对每个测试组和测试池各调用一次。
 
+If [`isolate`](/config/isolate) is disabled in `threads` or `forks` pools, Vitest groups the sorted files by project and [`environment`](/config/environment) to reuse workers. The order returned by the sequencer is preserved inside each group.
+
 ## sequence.groupOrder
 
 - **类型:** `number`

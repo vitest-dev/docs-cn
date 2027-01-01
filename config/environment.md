@@ -58,7 +58,11 @@ test('use jsdom in this test file', () => {
 })
 ```
 
+<<<<<<< HEAD
 你还可以定义自定义环境。使用非内置环境时，Vitest 会根据你提供的内容加载对应的文件或包：如果是文件路径则加载文件，如果是包名则加载 `vitest-environment-${name}` 的包
+=======
+You can also define a custom environment. When non-builtin environment is used, Vitest will try to load the file if it's relative or absolute, or a package `vitest-environment-${name}`, if the name is a bare specifier. Scoped names, like `@scope/vitest-environment`, are loaded as is <Version>5.2.0</Version>.
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 该包应导出一个具有 `Environment` 属性的对象：
 
@@ -83,7 +87,11 @@ export default <Environment>{
 `viteEnvironment` 字段对应于 [Vite 环境 API](https://cn.vite.dev/guide/api-environment#environment-api)。默认情况下，Vite 公开 `client`（用于浏览器）和 `ssr`（用于服务器）环境。
 :::
 
+<<<<<<< HEAD
 为了直接扩展使用Vitest 还从 `vitest/environments` 包导出 `builtinEnvironments`。关于扩展测试环境的更多信息，请参阅 [测试环境](/guide/environment)。
+=======
+Vitest also exposes `builtinEnvironments` through `vitest/runtime` entry, in case you just want to extend it. You can read more about extending environments in [our guide](/guide/environment).
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ::: tip
 jsdom 测试环境会暴露一个等同于当前 [JSDOM](https://github.com/jsdom/jsdom) 实例的全局变量 `jsdom`。如果你想让 TypeScript 识别它，在使用此环境时可将 `vitest/jsdom` 添加到你的 `tsconfig.json` 中：

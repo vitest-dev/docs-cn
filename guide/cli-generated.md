@@ -32,6 +32,13 @@
 
 使用符合指定 regexp 模式的运行测试
 
+### preParse
+
+- **CLI:** `--preParse`
+- **Config:** [preParse](/config/preparse)
+
+Parse test specifications before running them. This will apply `.only` flag and test name pattern across all files without running them. (default: `false`)
+
 ### dir
 
 - **命令行终端:** `--dir <path>`
@@ -200,14 +207,22 @@ Coverage reporters to use. Visit [`coverage.reporter`](/config/coverage#coverage
 - **命令行终端:** `--coverage.thresholds.perFile <boolean>`
 - **配置:** [coverage.thresholds.perFile](/config/coverage#coverage-thresholds-perfile)
 
+<<<<<<< HEAD
 检查每个文件的阈值。`--coverage.thresholds.lines`, `--coverage.thresholds.functions`, `--coverage.thresholds.branches`, `--coverage.thresholds.statements` 为实际阈值（默认值：`false`）。对象形式仅在配置文件中可用。
+=======
+Check thresholds per file. See `--coverage.thresholds.lines`, `--coverage.thresholds.functions`, `--coverage.thresholds.branches`, `--coverage.thresholds.statements` and `--coverage.thresholds.mcdc` for the actual thresholds (default: `false`). Object form is available in config files only.
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ### coverage.thresholds.autoUpdate
 
 - **命令行终端:** `--coverage.thresholds.autoUpdate <boolean|function>`
 - **配置:** [coverage.thresholds.autoUpdate](/config/coverage#coverage-thresholds-autoupdate)
 
+<<<<<<< HEAD
 更新阈值： 当前覆盖率高于配置的阈值时，将 "lines"、"functions"、"branches"和 "statements"更新到配置文件（默认值：`false`）
+=======
+Update threshold values: "lines", "functions", "branches", "statements" and "mcdc" to configuration file when current coverage is above the configured thresholds (default: `false`)
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ### coverage.thresholds.lines
 
@@ -233,12 +248,25 @@ Coverage reporters to use. Visit [`coverage.reporter`](/config/coverage#coverage
 
 针对 statements 的覆盖度阈值设定，请访问 [istanbuljs](https://github.com/istanbuljs/nyc#coverage-thresholds) 了解更多信息。 此选项不适用于自定义 providers
 
+### coverage.thresholds.mcdc
+
+- **CLI:** `--coverage.thresholds.mcdc <number>`
+
+Threshold for MC/DC conditions. Checked only when the coverage has MC/DC data, see `--coverage.mcdc`. This option is not available for custom providers
+
 ### coverage.ignoreClassMethods
 
 - **命令行终端:** `--coverage.ignoreClassMethods <name>`
 - **配置:** [coverage.ignoreClassMethods](/config/coverage#coverage-ignoreclassmethods)
 
 覆盖时要忽略的类方法名称数组。更多信息请访问 [istanbuljs](https://github.com/istanbuljs/nyc#ignoring-methods)。该选项仅适用于 istanbul providers（默认值：`[]`）
+
+### coverage.mcdc
+
+- **CLI:** `--coverage.mcdc`
+- **Config:** [coverage.mcdc](/config/coverage#coverage-mcdc)
+
+Collect modified condition/decision coverage (MC/DC) of `&&` and `||` expressions. This option is only available for the istanbul provider (default: `false`)
 
 ### coverage.processingConcurrency
 
@@ -277,6 +305,12 @@ Coverage reporters to use. Visit [`coverage.reporter`](/config/coverage#coverage
 - **命令行终端:** `--coverage.watermarks.functions <watermarks>`
 
 函数覆盖率高/低阈值，格式：`<high>,<low>`
+
+### coverage.watermarks.mcdc
+
+- **CLI:** `--coverage.watermarks.mcdc <watermarks>`
+
+Low and high watermarks for MC/DC in the format of `<low>,<high>`
 
 ### coverage.changed
 
@@ -602,7 +636,14 @@ Seed for the order of shuffled files and tests, and for `context.random`. Accept
 
 - **CLI:** `--replaySeed <seed>`
 
-Runs the selected tests 1 time with this seed of `context.random`. Vitest prints the seed of a failed test
+Runs the selected tests once with this seed of `context.random`. Vitest prints the seed of a failed test. With a tape (`<seed>:<tape>`), the test runs the shrunk input of a failed test
+
+### shrink
+
+- **CLI:** `--shrink [time]`
+- **Config:** [shrink](/config/shrink)
+
+Shrinks the random values of a failed test to a simpler input that fails in the same way. The value is the time limit of shrinking for each failed test, in milliseconds, or `10000` without a value. Use `--no-shrink` to turn shrinking off also for tests that turn it on (default: `false`)
 
 ### inspect
 
@@ -951,6 +992,41 @@ Path to a module that exports a started OpenTelemetry SDK for Node.js
 
 Path to a module that exports a started OpenTelemetry SDK for the browser
 
+### importDurations.print
+
+- **CLI:** `--importDurations.print <boolean|on-warn>`
+- **Config:** [importDurations.print](/config/importdurations#importdurations-print)
+
+When to print import breakdown to CLI terminal. Use `true` to always print, `false` to never print, or `on-warn` to print only when imports exceed the warn threshold (default: false).
+
+### importDurations.limit
+
+- **CLI:** `--importDurations.limit <number>`
+- **Config:** [importDurations.limit](/config/importdurations#importdurations-limit)
+
+Maximum number of imports to collect and display (default: 0, or 10 if print or UI is enabled).
+
+### importDurations.failOnDanger
+
+- **CLI:** `--importDurations.failOnDanger`
+- **Config:** [importDurations.failOnDanger](/config/importdurations#importdurations-failondanger)
+
+Fail the test run if any import exceeds the danger threshold (default: false).
+
+### importDurations.thresholds.warn
+
+- **CLI:** `--importDurations.thresholds.warn <number>`
+- **Config:** [importDurations.thresholds.warn](/config/importdurations#importdurations-thresholds-warn)
+
+Warning threshold - imports exceeding this are shown in yellow/orange (default: 100).
+
+### importDurations.thresholds.danger
+
+- **CLI:** `--importDurations.thresholds.danger <number>`
+- **Config:** [importDurations.thresholds.danger](/config/importdurations#importdurations-thresholds-danger)
+
+Danger threshold - imports exceeding this are shown in red (default: 500).
+
 ### run
 
 - **命令行终端:** `--run`
@@ -1013,6 +1089,7 @@ watch 模式下重新运行测试时清除终端屏幕（默认值：`true`）
 
 让不修改 Vite 配置的内联项目复用声明它们的配置所对应的 Vite 服务器。（默认值：`true`）
 
+<<<<<<< HEAD
 ### experimental.importDurations.print
 
 - **命令行终端:** `--experimental.importDurations.print <boolean|on-warn>`
@@ -1048,6 +1125,8 @@ watch 模式下重新运行测试时清除终端屏幕（默认值：`true`）
 
 危险阈值，超过此阈值的导入将以红色显示。（默认值：500）
 
+=======
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 ### experimental.viteModuleRunner
 
 - **命令行终端:** `--experimental.viteModuleRunner`
@@ -1085,6 +1164,7 @@ Provider for detecting changed files: `git`, `mtime` (requires `experimental.rec
 
 Record the modules loaded by every test file in the cache and use the records with `--changed` and `--related` instead of the static module graph. A test file without a record always runs. (default: `false`)
 
+<<<<<<< HEAD
 ### experimental.preParse
 
 - **命令行终端:** `--experimental.preParse`
@@ -1092,6 +1172,8 @@ Record the modules loaded by every test file in the cache and use the records wi
 
 在运行测试前解析 TestSpecification。此选项将应用 `.only` 标记和测试名称模式至所有文件而不实际执行它们（默认值：`false`）。
 
+=======
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 ### experimental.diagnostics.isolate
 
 - **命令行终端:** `--experimental.diagnostics.isolate`
@@ -1118,4 +1200,15 @@ Record the modules loaded by every test file in the cache and use the records wi
 - **命令行终端:** `--experimental.diagnostics.transform`
 - **配置:** [experimental.diagnostics.transform](/config/experimental#experimental-diagnostics-transform)
 
+<<<<<<< HEAD
 当模块转换占据运行时间主导地位时，打印一条提示，说明 `fsModuleCache` 可以在多次运行之间持久化缓存结果。（默认值：`true`）
+=======
+Print a hint when transforming modules dominates the run and `fsModuleCache` would persist the results across runs. (default: `true`)
+
+### experimental.diagnostics.preParse
+
+- **CLI:** `--experimental.diagnostics.preParse`
+- **Config:** [experimental.diagnostics.preParse](/config/experimental#experimental-diagnostics-preparse)
+
+Print a hint when `.only`, `--testNamePattern` or `--tagsFilter` is used and `--preParse` would avoid running test files without matching tests. (default: `true`)
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5

@@ -4,7 +4,13 @@
 
 有关更详细的 API 描述，请参见 [`vi.useFakeTimers` API 部分](/api/vi#vi-usefaketimers)。
 
+<<<<<<< HEAD
 ## 示例 {#example}
+=======
+To use fake timers only while a single test runs, set the [`fakeTimers`](/api/test#faketimers) test option. It can also start the clock at a time from the seed of the test. See [Fake Time](/guide/seeded-tests/fake-time).
+
+## Example
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ```js
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

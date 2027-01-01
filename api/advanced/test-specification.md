@@ -38,9 +38,13 @@ Vite 模块图中的模块 ID。通常，它是一个使用 POSIX 分隔符的�
 
 ## testModule
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 Instance of [`TestModule`](/api/advanced/test-module) associated with the specification. This is `undefined` until Vitest queues the module or parses it, for example, with [`experimental.preParse`](/config/experimental#experimental-preparse) or [`parseSpecifications`](/api/advanced/vitest#parsespecifications).
+=======
+Instance of [`TestModule`](/api/advanced/test-module) associated with the specification. This is `undefined` until Vitest queues the module or parses it, for example, with [`preParse`](/config/preparse) or [`parseSpecifications`](/api/advanced/vitest#parsespecifications).
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 Vitest keeps the module after the test run finishes. If the specification runs again, this returns the module of the previous run until the module is queued again.
 

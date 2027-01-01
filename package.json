@@ -23,6 +23,7 @@
     "vue": "^3.5.40"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@antfu/ni": "^30.6.0",
     "@iconify-json/carbon": "^1.2.29",
     "@iconify-json/logos": "^1.2.15",
@@ -34,6 +35,24 @@
     "@vite-pwa/vitepress": "^1.1.0",
     "@vitejs/plugin-vue": "^6.0.10",
     "@voidzero-dev/vitepress-theme": "^5.0.7",
+=======
+    "@antfu/ni": "^30.7.0",
+    "@iconify-json/carbon": "catalog:",
+    "@iconify-json/logos": "catalog:",
+    "@iconify/vue": "catalog:",
+    "@shikijs/transformers": "^4.8.1",
+    "@shikijs/vitepress-twoslash": "^4.8.1",
+    "@unocss/reset": "catalog:",
+    "@unplugin-pwa/core": "^0.0.13",
+    "@unplugin-pwa/vite": "^0.0.13",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "@vite-pwa/vitepress": "^2.0.7",
+    "@vite-pwa/workbox-build": "^8.0.15",
+    "@vite-pwa/workbox-swkit": "^8.0.15",
+    "@vite-pwa/workbox-window": "^8.0.15",
+    "@vitejs/plugin-vue": "catalog:",
+    "@voidzero-dev/vitepress-theme": "^5.1.1",
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
     "https-localhost": "^4.7.2",
     "lint-staged": "^17.6.0",
     "oxfmt": "^0.73.0",
@@ -42,13 +61,19 @@
     "simple-git-hooks": "^2.14.0",
     "tinyglobby": "^0.2.17",
     "typescript": "^5.9.3",
+<<<<<<< HEAD
     "unocss": "^66.10.5",
     "vite": "^6.3.5",
     "vite-plugin-pwa": "^2.0.0",
+=======
+    "unocss": "catalog:",
+    "vite": "catalog:",
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-group-icons": "^1.8.2",
     "vitepress-plugin-llms": "^1.15.0",
     "vitepress-plugin-tabs": "^0.9.1",
+<<<<<<< HEAD
     "vitest": "^5.0.5",
     "workbox-window": "^7.4.1",
     "wrangler": "^4.149.0"
@@ -58,5 +83,9 @@
   },
   "lint-staged": {
     "*": "nr lint:fix"
+=======
+    "vitest": "workspace:*",
+    "wrangler": "catalog:"
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
   }
 }

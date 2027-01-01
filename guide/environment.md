@@ -39,9 +39,17 @@ test('test', () => {
 })
 ```
 
+<<<<<<< HEAD
 ## 自定义环境 {#custom-environment}
 
 你可以创建自己的包来扩展 Vitest 环境。为此，请创建一个名为 `vitest-environment-${name}` 的包，或者指定一个有效的 JS/TS 文件路径。该包应该导出一个类型为 `Environment` 的对象。
+=======
+If [`isolate`](/config/isolate) is disabled, files with different environments still run in different workers. Vitest groups files by their environment, so a worker is reused for the next files with the same environment.
+
+## Custom Environment
+
+You can create your own package to extend Vitest environment. To do so, create package with the name `vitest-environment-${name}`, use a scoped package name like `@scope/vitest-environment` <Version>5.2.0</Version>, or specify a path to a valid JS/TS file. That package should export an object with the shape of `Environment`:
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 ```ts
 import type { Environment } from 'vitest/runtime'

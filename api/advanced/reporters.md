@@ -6,7 +6,33 @@
 
 Vitest 拥有自己的测试运行生命周期。这些生命周期通过报告器的方法来表示：
 
+<<<<<<< HEAD
 <!--@include: ./reporters-life-cycle.md-->
+=======
+- [`onInit`](#oninit)
+- [`onTestRunStart`](#ontestrunstart)
+  - [`onTestModuleQueued`](#ontestmodulequeued)
+  - [`onTestModuleCollected`](#ontestmodulecollected)
+  - [`onTestModuleStart`](#ontestmodulestart)
+    - [`onTestSuiteReady`](#ontestsuiteready)
+      - [`onHookStart(beforeAll)`](#onhookstart)
+      - [`onHookEnd(beforeAll)`](#onhookend)
+        - [`onTestCaseReady`](#ontestcaseready)
+          - [`onTestCaseAnnotate`](#ontestcaseannotate) <Version>3.2.0</Version> <Deprecated />
+          - [`onTestCaseArtifactRecord`](#ontestcaseartifactrecord) <Version>4.0.11</Version>
+          - [`onHookStart(beforeEach)`](#onhookstart)
+          - [`onHookEnd(beforeEach)`](#onhookend)
+          - [`onHookStart(afterEach)`](#onhookstart)
+          - [`onHookEnd(afterEach)`](#onhookend)
+          - [`onTestCaseShrink`](#ontestcaseshrink) <Version>5.2.0</Version>
+        - [`onTestCaseResult`](#ontestcaseresult)
+      - [`onHookStart(afterAll)`](#onhookstart)
+      - [`onHookEnd(afterAll)`](#onhookend)
+    - [`onTestSuiteResult`](#ontestsuiteresult)
+  - [`onTestModuleEnd`](#ontestmoduleend)
+  - [`onCoverage`](#oncoverage)
+- [`onTestRunEnd`](#ontestrunend)
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
 
 除非被跳过，否则单个模块中的测试和 reporters 将按顺序报告。所有跳过的测试将在 reporters 测试套件或模块的末尾报告。
 
@@ -295,7 +321,27 @@ function onTestCaseResult(testCase: TestCase): Awaitable<void>
 
 此时，[`testCase.result()`](/api/advanced/test-case#result) 已不再是挂起状态。
 
-## onTestCaseAnnotate <Version>3.2.0</Version> {#ontestcaseannotate}
+## onTestCaseAnnotate <Version>3.2.0</Version> <Deprecated /> {#ontestcaseannotate}
+
+::: warning
+This hook will be removed in the next major version. Annotations will be reported via [`onTestCaseArtifactRecord`](#ontestcaseartifactrecord) with the `vitest:annotation` type instead.
+
+Until then, `onTestCaseArtifactRecord` does not receive annotations. To support both versions, implement both hooks:
+
+```ts
+class MyReporter implements Reporter {
+  onTestCaseAnnotate(testCase: TestCase, annotation: TestAnnotation) {
+    // report the annotation
+  }
+
+  onTestCaseArtifactRecord(testCase: TestCase, artifact: TestArtifact) {
+    if (artifact.type === 'vitest:annotation') {
+      this.onTestCaseAnnotate(testCase, artifact.annotation)
+    }
+  }
+}
+```
+:::
 
 ```ts
 function onTestCaseAnnotate(
@@ -308,7 +354,7 @@ function onTestCaseAnnotate(
 
 如果在注解中指定了文件路径， Vitest 会将附件保存到一个独立的目录（该目录通过 [`attachmentsDir`](/config/attachmentsdir) 配置），并自动更新 path 属性，使其指向存储后的文件位置。
 
-## onTestCaseArtifactRecord <Version type="experimental">4.0.11</Version> {#ontestcaseartifactrecord}
+## onTestCaseArtifactRecord <Version>4.0.11</Version> {#ontestcaseartifactrecord}
 
 ```ts
 function onTestCaseArtifactRecord(
@@ -321,4 +367,32 @@ function onTestCaseArtifactRecord(
 
 如果指定了路径，Vitest 会将其存储在单独的目录中（由 [`attachmentsDir`](/config/attachmentsdir) 配置），并修改 `path` 属性以引用它。
 
+<<<<<<< HEAD
 注意：注解，[即使它们是基于此功能构建的](/api/advanced/artifacts#relationship-with-annotations)，出于向后兼容性原因，在下一个主要版本之前不会触发此钩子，也不会出现在 `task.artifacts` 数组中。
+=======
+Note: annotations, [even though they're built on top of this feature](/api/advanced/artifacts#relationship-with-annotations), won't hit this hook and won't appear in the `task.artifacts` array for backwards compatibility reasons until the next major version.
+
+## onTestCaseShrink <Version>5.2.0</Version> {#ontestcaseshrink}
+
+```ts
+function onTestCaseShrink(
+  testCase: TestCase,
+  progress: TestShrinkProgress,
+): Awaitable<void>
+
+interface TestShrinkProgress {
+  // the count of runs so far
+  runs: number
+  // the count of random values of the simplest input so far
+  values: number
+  // the count of random values of the failed attempt
+  initialValues: number
+}
+```
+
+Vitest calls this method when [shrinking](/guide/seeded-tests/shrinking) of a failed test starts, and then at most once every 100 ms. The calls happen only between runs of the test, so a slow test is reported less often. Each shrinking run calls the `beforeEach`, `afterEach` and `aroundEach` hooks again, so Vitest also calls [`onHookStart`](#onhookstart) and [`onHookEnd`](#onhookend) for each run, as for a retry.
+
+Shrinking runs do not report their logs, annotations and artifacts. Only the last run, which runs the shrunk input again, calls `onUserConsoleLog`, [`onTestCaseAnnotate`](#ontestcaseannotate) and [`onTestCaseArtifactRecord`](#ontestcaseartifactrecord).
+
+When shrinking ends, Vitest calls [`onTestCaseResult`](#ontestcaseresult), and the attempt has the result in [`shrink`](/api/advanced/test-case#attempts).
+>>>>>>> ec49d2dce0a2f3ce8fcb20b4a7a1c7c75919e3d5
