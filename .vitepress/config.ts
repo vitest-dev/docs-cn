@@ -5,8 +5,13 @@ import { extendConfig } from '@voidzero-dev/vitepress-theme/config'
 import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
+<<<<<<< HEAD
 import { version } from '../package.json'
 import { teamMembers } from './contributors'
+=======
+import packageJSON from '../../package.json' with { type: 'json' }
+import { teamMembers } from './contributors.ts'
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 import {
   bluesky,
   contributing,
@@ -19,9 +24,12 @@ import {
   releases,
   vitestDescription,
   vitestName,
-} from './meta'
-import { pwa } from './scripts/pwa'
-import { transformHead } from './scripts/transformHead'
+} from './meta.ts'
+import { markNewItems } from './scripts/new-badge.ts'
+import { pwa } from './scripts/pwa.ts'
+import { transformHead } from './scripts/transformHead.ts'
+
+const version = packageJSON.version
 
 export default ({ mode }: { mode: string }) => {
   return withPwa(
@@ -302,7 +310,7 @@ export default ({ mode }: { mode: string }) => {
             },
           ],
 
-          sidebar: {
+          sidebar: markNewItems({
             '/config': [
               {
                 text: '配置文件',
@@ -483,10 +491,12 @@ export default ({ mode }: { mode: string }) => {
                   {
                     text: 'restoreRandom',
                     link: '/config/restorerandom',
+                    version: '5.2.0',
                   },
                   {
                     text: 'fakeRandom',
                     link: '/config/fakerandom',
+                    version: '5.2.0',
                   },
                   {
                     text: 'snapshotFormat',
@@ -539,6 +549,12 @@ export default ({ mode }: { mode: string }) => {
                   {
                     text: 'seed',
                     link: '/config/seed',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'shrink',
+                    link: '/config/shrink',
+                    version: '5.2.0',
                   },
                   {
                     text: 'tags',
@@ -655,6 +671,17 @@ export default ({ mode }: { mode: string }) => {
                   {
                     text: 'openTelemetry',
                     link: '/config/opentelemetry',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'preParse',
+                    link: '/config/preparse',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'importDurations',
+                    link: '/config/importdurations',
+                    version: '5.2.0',
                   },
                   {
                     text: 'experimental',
@@ -800,7 +827,56 @@ export default ({ mode }: { mode: string }) => {
                 collapsed: false,
                 items: [
                   {
+<<<<<<< HEAD
                     text: '一个测试对应一个数据库事务',
+=======
+                    text: 'Reproducible Fake Data',
+                    link: '/guide/recipes/reproducible-fake-data',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'Property-Based Tests with fast-check',
+                    link: '/guide/recipes/property-based-seed',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'Property-Based Tests without a Library',
+                    link: '/guide/recipes/random-generators',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'Seeded Data in a Shared Database',
+                    link: '/guide/recipes/seeded-database',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'A CI Failure on a Local Machine',
+                    link: '/guide/recipes/replay-ci-failure',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'A Failure as a Regression Test',
+                    link: '/guide/recipes/failure-regression-test',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'Finding Flaky Tests',
+                    link: '/guide/recipes/find-flaky-tests',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'Code That Depends on the Date',
+                    link: '/guide/recipes/date-dependent-code',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'A Full Simulation Setup',
+                    link: '/guide/recipes/simulation-setup',
+                    version: '5.2.0',
+                  },
+                  {
+                    text: 'Database Transaction per Test',
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
                     link: '/guide/recipes/db-transaction',
                   },
                   {
@@ -1039,11 +1115,15 @@ export default ({ mode }: { mode: string }) => {
                     link: '/guide/test-annotations',
                   },
                   {
+<<<<<<< HEAD
                     text: 'Seeded Tests',
                     link: '/guide/seeded-tests',
                   },
                   {
                     text: '扩展匹配器',
+=======
+                    text: 'Extending Matchers',
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
                     link: '/guide/extending-matchers',
                   },
                   {
@@ -1057,6 +1137,88 @@ export default ({ mode }: { mode: string }) => {
                   {
                     text: '内联测试',
                     link: '/guide/in-source',
+                  },
+                ],
+              },
+              // Seeded Tests: random values, time and faults from a seed. The
+              // pages are in reading order: one random value first, a full
+              // simulation last, then the pages for lookup (limits and rules,
+              // glossary). Problem-oriented pages belong in Recipes.
+              {
+                text: 'Seeded Tests',
+                collapsed: false,
+                items: [
+                  {
+                    text: 'Overview',
+                    link: '/guide/seeded-tests/',
+                    version: '5.2.0',
+                    docFooterText: 'Overview | Seeded Tests',
+                  },
+                  {
+                    text: 'Random Values',
+                    link: '/guide/seeded-tests/random-values',
+                    version: '5.2.0',
+                    docFooterText: 'Random Values | Seeded Tests',
+                  },
+                  {
+                    text: 'Fake Random Functions',
+                    link: '/guide/seeded-tests/fake-random',
+                    version: '5.2.0',
+                    docFooterText: 'Fake Random Functions | Seeded Tests',
+                  },
+                  {
+                    text: 'Fake Time',
+                    link: '/guide/seeded-tests/fake-time',
+                    version: '5.2.0',
+                    docFooterText: 'Fake Time | Seeded Tests',
+                  },
+                  {
+                    text: 'Many Seeds',
+                    link: '/guide/seeded-tests/many-seeds',
+                    version: '5.2.0',
+                    docFooterText: 'Many Seeds | Seeded Tests',
+                  },
+                  {
+                    text: 'Failed Seeds',
+                    link: '/guide/seeded-tests/failed-seeds',
+                    version: '5.2.0',
+                    docFooterText: 'Failed Seeds | Seeded Tests',
+                  },
+                  {
+                    text: 'Debugging a Failed Seed',
+                    link: '/guide/seeded-tests/debugging',
+                    version: '5.2.0',
+                    docFooterText: 'Debugging a Failed Seed | Seeded Tests',
+                  },
+                  {
+                    text: 'Shrinking',
+                    link: '/guide/seeded-tests/shrinking',
+                    version: '5.2.0',
+                    docFooterText: 'Shrinking | Seeded Tests',
+                  },
+                  {
+                    text: 'Kept Seeds and Examples',
+                    link: '/guide/seeded-tests/kept-seeds',
+                    version: '5.2.0',
+                    docFooterText: 'Kept Seeds and Examples | Seeded Tests',
+                  },
+                  {
+                    text: 'Simulation Tests',
+                    link: '/guide/seeded-tests/simulation-tests',
+                    version: '5.2.0',
+                    docFooterText: 'Simulation Tests | Seeded Tests',
+                  },
+                  {
+                    text: 'Limits and Rules',
+                    link: '/guide/seeded-tests/limits-and-rules',
+                    version: '5.2.0',
+                    docFooterText: 'Limits and Rules | Seeded Tests',
+                  },
+                  {
+                    text: 'Glossary and FAQ',
+                    link: '/guide/seeded-tests/glossary',
+                    version: '5.2.0',
+                    docFooterText: 'Glossary and FAQ | Seeded Tests',
                   },
                 ],
               },
@@ -1233,6 +1395,7 @@ export default ({ mode }: { mode: string }) => {
               {
                 text: 'Random',
                 link: '/api/random',
+                version: '5.2.0',
               },
               {
                 text: 'Expect',
@@ -1434,7 +1597,7 @@ export default ({ mode }: { mode: string }) => {
               //   ],
               // },
             ],
-          },
+          }),
         },
         pwa,
         transformHead,

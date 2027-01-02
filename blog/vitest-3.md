@@ -132,10 +132,14 @@ $ vitest ./basic/foo.js:10
 
 我们重新设计了从 `vitest/node` 可用的公共 API，并计划在下一个小版本中移除实验性标签。此版本还包含了涵盖所有公开方法的全新文档。
 
+<<<<<<< HEAD
 <img alt="Vitest API documentation" img-light src="/docs-api-light.png">
 <img alt="Vitest API documentation" img-dark src="/docs-api-dark.png">
 
 ## 破坏性变更 {#breaking-changes}
+=======
+## Breaking changes
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 Vitest 3 有一些小的破坏性变更，这些变更应该不会影响大多数用户，但我们建议在升级之前查看详细的 [迁移指南](https://v3.cn.vitest.dev/guide/migration.html#vitest-3)。
 

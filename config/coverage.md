@@ -134,8 +134,13 @@ npx vitest --coverage.enabled --coverage.provider=istanbul
 
 你可以在 Vitest UI 模式中查看代码覆盖率报告。更多详情请参阅 [Vitest UI Coverage](/guide/coverage#vitest-ui)。
 
+<<<<<<< HEAD
 ::: tip AI 智能体编程
 当 Vitest 检测到运行环境为 AI 智能体编程环境时，会自动启用 `text-summary` 报告器，并对 `text` 报告器设置 `skipFull: true` 以减少输出内容，从而降低词元的消耗。
+=======
+::: tip AI coding agents
+When Vitest detects it is running inside an AI coding agent, it automatically adds the `text-summary` reporter and sets `skipFull: true` on the `text` reporter to reduce output and minimize token usage. Set `VITEST_NO_AGENT=1` to [turn off the detection](/guide/reporters#disabling-agent-detection).
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 :::
 
 ## coverage.reportOnFailure {#coverage-reportonfailure}
@@ -231,12 +236,27 @@ npx vitest --coverage.enabled --coverage.provider=istanbul
 
 语句（statements）全局阈值。
 
+### coverage.thresholds.mcdc <Version>5.2.0</Version> {#coverage-thresholds-mcdc}
+
+- **Type:** `number`
+- **Available for providers:** `'istanbul'`
+- **CLI:** `--coverage.thresholds.mcdc=<number>`
+
+Global threshold for MC/DC conditions. Checked only when the coverage has MC/DC data, which [`coverage.mcdc`](#coverage-mcdc) enables.
+
 ### coverage.thresholds.perFile
 
+<<<<<<< HEAD
 - **类型:** `boolean | { 100?: boolean, lines?: number, functions?: number, branches?: number, statements?: number }`
 - **默认值:** `false`
 - **可用的测试提供者:** `'v8' | 'istanbul'`
 - **命令行终端:** `--coverage.thresholds.perFile`, `--coverage.thresholds.perFile=false`
+=======
+- **Type:** `boolean | { 100?: boolean, lines?: number, functions?: number, branches?: number, statements?: number, mcdc?: number }`
+- **Default:** `false`
+- **Available for providers:** `'v8' | 'istanbul'`
+- **CLI:** `--coverage.thresholds.perFile`, `--coverage.thresholds.perFile=false`
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 当设置为 `true` 时，每个文件都会根据顶层阈值进行检查，而不是根据项目范围的聚合值。当设置为对象时，两者都会检查：聚合值根据顶层阈值检查，每个文件根据这些按文件最小值检查。
 
@@ -259,7 +279,11 @@ npx vitest --coverage.enabled --coverage.provider=istanbul
 }
 ```
 
+<<<<<<< HEAD
 对象中也接受 `{ 100: true }` 作为将所有四个指标设置为 `100` 的快捷方式：
+=======
+`{ 100: true }` is also accepted inside the object as a shortcut for setting all metrics, including MC/DC, to `100`:
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
 {
@@ -299,8 +323,13 @@ npx vitest --coverage.enabled --coverage.provider=istanbul
 - **可用的测试提供者:** `'v8' | 'istanbul'`
 - **命令行终端:** `--coverage.thresholds.autoUpdate=<boolean>`
 
+<<<<<<< HEAD
 当实际覆盖率超过配置阈值时，自动将 `lines`、`functions`、`branches` 和 `statements` 的阈值更新到配置文件中。
 此选项适用于覆盖率提高时保持阈值不变。
+=======
+Update all threshold values `lines`, `functions`, `branches`, `statements` and `mcdc` to configuration file when current coverage is better than the configured thresholds.
+This option helps to maintain thresholds when coverage is improved.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 你也可以通过传入函数自定义阈值更新值的格式，该函数将新的阈值作为第一个参数传入，将先前的阈值作为第二个参数传入：
 
@@ -328,6 +357,7 @@ npx vitest --coverage.enabled --coverage.provider=istanbul
 - **可用的测试提供者:** `'v8' | 'istanbul'`
 - **命令行终端:** `--coverage.thresholds.100`, `--coverage.thresholds.100=false`
 
+<<<<<<< HEAD
 将全局阈值设置为 100。
 这是 `--coverage.thresholds.lines 100 --coverage.thresholds.functions 100 --coverage.thresholds.branches 100 --coverage.thresholds.statements 100` 的快捷方式。
 
@@ -336,6 +366,16 @@ npx vitest --coverage.enabled --coverage.provider=istanbul
 - **类型:** `{ statements?: number, functions?: number, branches?: number, lines?: number, perFile?: boolean | object }`
 - **默认值:** `undefined`
 - **可用的测试提供者:** `'v8' | 'istanbul'`
+=======
+Sets global thresholds to 100.
+Shortcut for `--coverage.thresholds.lines 100 --coverage.thresholds.functions 100 --coverage.thresholds.branches 100 --coverage.thresholds.statements 100 --coverage.thresholds.mcdc 100`.
+
+### coverage.thresholds[glob-pattern]
+
+- **Type:** `{ statements?: number, functions?: number, branches?: number, lines?: number, mcdc?: number, perFile?: boolean | object }`
+- **Default:** `undefined`
+- **Available for providers:** `'v8' | 'istanbul'`
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 设置与 glob 模式匹配的文件的阈值。
 
@@ -408,6 +448,86 @@ Vitest 会将所有文件（包括匹配 glob 模式的文件）计入全局覆�
 设置为要忽略覆盖率的类方法名称数组。
 更多信息请参阅 [istanbul 文档](https://github.com/istanbuljs/nyc#ignoring-methods)。
 
+## coverage.mcdc <Version>5.2.0</Version> {#coverage-mcdc}
+
+- **Type:** `boolean`
+- **Default:** `false`
+- **Available for providers:** `'istanbul'`
+- **CLI:** `--coverage.mcdc`, `--coverage.mcdc=false`
+
+Collect modified condition/decision coverage (MC/DC) of `&&` and `||` expressions.
+
+Branch coverage can reach 100% even when tests don't show that each part of a logical expression matters. Take this function:
+
+```ts
+function canEnter(isMember: boolean, hasTicket: boolean) {
+  return isMember || hasTicket
+}
+
+test('entry', () => {
+  expect(canEnter(true, false)).toBe(true)
+  expect(canEnter(false, false)).toBe(false)
+})
+```
+
+Every branch is covered, but no test shows that `hasTicket` affects the result: if `|| hasTicket` was removed from the expression, the tests would still pass.
+
+<<< ./snippets/mcdc-text-report.ansi [Coverage report]
+
+MC/DC counts the conditions of `&&` and `||` expressions, here `isMember` and `hasTicket`. A condition is covered when two tests differ in that condition only and get a different result. Conditions that are not evaluated because of short-circuiting, like `hasTicket` when `isMember` is `true`, don't count as differences. Here `isMember` is covered, but `hasTicket` needs a test like `canEnter(false, true)`.
+
+| #   | `isMember` | `hasTicket`   | Result  | Tested by                |
+| --- | ---------- | ------------- | ------- | ------------------------ |
+| 1   | `true`     | not evaluated | `true`  | `canEnter(true, false)`  |
+| 2   | `false`    | `false`       | `false` | `canEnter(false, false)` |
+| 3   | `false`    | `true`        | `true`  | ❌ missing               |
+
+| Condition   | Branch coverage: evaluated? | MC/DC: pair where only this condition differs and the result changes |
+| ----------- | --------------------------- | -------------------------------------------------------------------- |
+| `isMember`  | ✅ in #1 and #2             | ✅ #1 ↔ #2                                                           |
+| `hasTicket` | ✅ in #2                    | ❌ needs #2 ↔ #3                                                     |
+| **Total**   | **100%**                    | **50%**                                                              |
+
+### What Counts as a Condition {#coverage-mcdc-conditions}
+
+Only the operands that tests can change are counted, so that the result reflects real decisions in the code:
+
+- `&&` and `||` expressions are checked. `??` checks for `null` and `undefined` instead of truthiness, so a whole `??` expression is a single condition, like `options.retry ?? true` in `isOnline && (options.retry ?? true)`. Branch coverage still shows whether each side of `??` was run.
+- Operands whose truthiness is always the same are not conditions: literals, template strings with text, objects, arrays, functions, classes, JSX elements, and `new` and `typeof` expressions. In `isWide && isTall && 'wide'`, only `isWide` and `isTall` are conditions. Variables that always have such a value are not conditions either: functions and classes declared in the file, and `const` variables of constant values, when the name is declared only once in the file and nothing assigns to it.
+- Operands that can't change the result are left out: the ones that constants make unreachable, like `isAdmin` in `true || isAdmin`, and all operands of expressions whose result is always the same. `options || {}` and `options.lookup || defaultLookup`, where `defaultLookup` is a function declaration, are always truthy, so they have no conditions.
+- When the value of an expression is not used, the last operand is the action rather than a condition. In the statement `isEnabled && hasListener && notify()`, `isEnabled` and `hasListener` are the conditions, and the outcome is whether `notify()` was called.
+- Expressions that can be evaluated in more than 128 ways are not counted, and don't show in the reports.
+- Each operand is its own condition, even when operands depend on each other. In `(isAdmin && canEdit) || (!isAdmin && isOwner)`, `!isAdmin` can't change while `isAdmin` stays the same, so it can never be covered. Write such expressions without repeating the variable, like `isAdmin ? canEdit : isOwner`, or add an ignore hint to the condition.
+- A condition with an [ignore hint](/guide/coverage#ignoring-code), like `/* istanbul ignore next */` before it, is not counted. Its test cases still count for the other conditions of the expression.
+
+::: tip
+Conditions are found from the code of each file alone. Types and the values of other files are not known, so an operand that is always truthy in practice can still count as a condition. Here `noop` is a function declared in the same file, so `onChange || noop` is always truthy and has no conditions:
+
+```ts
+function noop() {}
+
+export function subscribe(onChange?: () => void) {
+  const listener = onChange || noop
+                            // ^^^^ Not a condition: constant in the scope
+  listeners.add(listener)
+}
+```
+
+When `noop` is imported, its value is not known, so `onChange` and `noop` are both conditions. Neither of them can be covered, since `onChange || noop` is never falsy:
+
+```ts
+import { noop } from './utils'
+
+export function subscribe(onChange?: () => void) {
+  const listener = onChange || noop
+                            // ^^^^ Counts as condition
+  listeners.add(listener)
+}
+```
+
+The same happens with types, like `user.settings || defaults` when `settings` is always an object. Remove the operands that aren't needed, or add an [ignore hint](/guide/coverage#ignoring-code) to them.
+:::
+
 ## coverage.ignoreNode <Version>5.1.0</Version> {#coverage-ignorenode}
 
 - **Type:** `(node: Node, type: 'function' | 'statement' | 'branch') => boolean | 'ignore-this-and-nested-nodes' | void`
@@ -446,7 +566,8 @@ export default defineConfig({
   statements?: [number, number],
   functions?: [number, number],
   branches?: [number, number],
-  lines?: [number, number]
+  lines?: [number, number],
+  mcdc?: [number, number]
 }
 ```
 
@@ -457,14 +578,19 @@ export default defineConfig({
   statements: [50, 80],
   functions: [50, 80],
   branches: [50, 80],
-  lines: [50, 80]
+  lines: [50, 80],
+  mcdc: [50, 80]
 }
 ```
 
 - **可用的测试提供者:** `'v8' | 'istanbul'`
 - **命令行终端:** `--coverage.watermarks.statements=50,80`, `--coverage.watermarks.branches=50,80`
 
+<<<<<<< HEAD
 语句、行、分支和函数的阈值标记。更多信息请参阅 [istanbul 文档](https://github.com/istanbuljs/nyc#high-and-low-watermarks)。
+=======
+Watermarks for statements, lines, branches, functions and MC/DC. See [istanbul documentation](https://github.com/istanbuljs/nyc#high-and-low-watermarks) for more information.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ## coverage.processingConcurrency
 

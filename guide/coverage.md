@@ -375,7 +375,21 @@ export default CustomCoverageProviderModule
 
 请参阅类型定义查看有关详细信息。
 
+<<<<<<< HEAD
 ## 代码忽略 {#ignoring-code}
+=======
+If your provider implements `requiresTransform` to instrument files in `onFileTransform`, also implement `getModuleCacheKey`. It should return a string that includes every option that changes the instrumented code. Otherwise [`fsModuleCache`](/config/fsmodulecache) can return code that was instrumented with different options:
+
+```ts
+class CustomCoverageProvider implements CoverageProvider {
+  getModuleCacheKey() {
+    return JSON.stringify({ ignoreClassMethods: this.options.ignoreClassMethods })
+  }
+}
+```
+
+## Ignoring Code
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 两个覆盖率提供商都有自己的方法来忽略覆盖率报告中的代码：
 
@@ -560,7 +574,31 @@ If you do not want to use Vitest-styled reports, you can always set `coverage.re
 <img alt="HTML coverage report in legacy istanbuljs theme" src="/coverage-report-theme-legacy.png">
 :::
 
+<<<<<<< HEAD
 ## UI 模式 {#vitest-ui}
+=======
+## HTML Report as a Single File
+
+Set `singleFile` on the `html` reporter to write the whole coverage report into one self-contained `index.html`. Styles, scripts and the views of every file are inlined. You can open the file directly with a `file://` URL, without a preview server.
+
+This is useful when uploading the coverage report from CI, as there is only one file to upload and it can be viewed without downloading and extracting an archive, for example as a [GitHub pull request artifact](https://docs.github.com/en/rest/pulls/artifacts).
+
+```ts [vitest.config.ts]
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    coverage: {
+      reporter: ['text', ['html', { singleFile: true }]],
+    },
+  },
+})
+```
+
+When the [HTML reporter](/guide/reporters#html-reporter) also uses `singleFile`, the coverage report is embedded into its `index.html`. See [Share as a Single File](/guide/ui#share-as-a-single-file).
+
+## Vitest UI
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 你可以在 [UI 模式](/guide/ui) 和 [HTML 报告器](/guide/reporters#html-reporter) 中查看覆盖率报告。
 
@@ -579,4 +617,8 @@ If you do not want to use Vitest-styled reports, you can always set `coverage.re
 - 对 `text` 报告器设置 `skipFull: true`，终端输出将跳过覆盖率已达 100% 的文件。
 - 自动启用 [`text-summary`](/config/coverage#coverage-reporter) 报告器，确保即使因 `skipFull` 设置隐藏了所有文件详情，智能体仍能获取简洁的覆盖率汇总表格。
 
+<<<<<<< HEAD
 这些调整仅在 `text` 报告器已存在于当前激活报告器列表时生效（该报告器默认包含在内）。显式配置的报告器永远不会被移除。
+=======
+These adjustments only apply when the `text` reporter is already part of the active reporter list (it is included in the default). Explicitly configured reporters are never removed. Set `VITEST_NO_AGENT=1` to [turn off the detection](/guide/reporters#disabling-agent-detection).
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758

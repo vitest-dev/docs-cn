@@ -162,15 +162,19 @@ export default function setup({ provide }) {
 
 :::
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 ## createRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#createrandom}
+=======
+## createRandom <Version>5.2.0</Version> {#createrandom}
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
 function createRandom(label: string, ...labels: string[]): RandomSource
 ```
 
-Returns a [random source](/api/random) with the same values as [`vi.createRandom`](/api/vi#vi-createrandom) with the same labels in the tests of this project. It is also available in [global setup files](/config/globalsetup):
+Returns a [random source](/api/random) with the same values as [`vi.createRandom`](/api/vi#vi-createrandom) as long as it uses the same labels in the tests of this project. It is also available in [global setup files](/config/globalsetup):
 
 ```js
 export default function setup({ createRandom, provide }) {

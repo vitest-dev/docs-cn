@@ -7,7 +7,11 @@ outline: deep
 
 - **类型:** `FakeTimerConfig`
 
+<<<<<<< HEAD
 用于配置 [`vi.useFakeTimers()`](/api/vi#vi-usefaketimers) 所启用的虚拟计时器。Vitest 的虚拟计时器实现基于 [`@sinon/fake-timers`](https://npmx.dev/package/@sinonjs/fake-timers)，并提供了适配 Vitest 的额外选项和行为。
+=======
+Options that configure fake timers when using [`vi.useFakeTimers()`](/api/vi#vi-usefaketimers) or the [`fakeTimers`](/api/test#faketimers) test option. Vitest's fake timer implementation is based on [`@sinon/fake-timers`](https://npmx.dev/package/@sinonjs/fake-timers), with additional options and behavior tailored to Vitest.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ## fakeTimers.now
 

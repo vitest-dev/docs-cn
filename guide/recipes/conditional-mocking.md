@@ -29,13 +29,21 @@ db.findById.mockImplementation((id) => {
 
 ## 用法 {#pattern}
 
+<<<<<<< HEAD
 `vi.when` 接收一个 spy，让你可以为不同参数定义不同的行为。
+=======
+`vi.when` takes an existing spy and lets you define argument-specific behaviors on top of its existing implementation.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 调用 `.calledWith(...args)` 指定要匹配的参数，这会创建一个 _行为_。
 
 然后调用 `then*` 方法附加一个 _动作_，用于决定匹配该行为后要执行的操作。
 
+<<<<<<< HEAD
 同一个 spy 可以串联多个行为：
+=======
+Multiple behaviors can be registered within the same `vi.when` chain:
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
 import { test, vi } from 'vitest'
@@ -75,12 +83,17 @@ import { test, vi } from 'vitest'
 import { readConfig } from './config.ts'
 
 test('retries after an initial failure', async () => {
-  const fetchInstance = vi.fn<() => Promise<unknown>>()
+  const fetchInstance = vi.fn<(url: string) => Promise<unknown>>()
 
   vi.when(fetchInstance)
     .calledWith('/data/config.json')
+<<<<<<< HEAD
     .thenResolve(new Response('{ debug: true }'))
     // ↳ 无限回退
+=======
+    .thenResolve(new Response('{ "debug": true }'))
+    // ↳ indefinite fallback
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
     .thenReject(new Error('network error'), { times: 1 })
     // ↳ 优先调用，仅生效一次
 
@@ -149,7 +162,13 @@ expect(getRole('user@example.com')).toBe('user')
 
 ## 处理未匹配的调用 {#handling-unmatched-calls}
 
+<<<<<<< HEAD
 默认情况下，如果 spy 接收到的参数没有匹配任何已注册行为，就会回退到 spy 的原始实现。如果 spy 没有原始实现，则返回 `undefined`。
+=======
+By default, unmatched calls fall through to the spy's normal behavior, including any queued `*Once` implementations, its configured mock implementation, or the original method if it was created with `vi.spyOn`. An empty `vi.fn()` returns `undefined`.
+
+Matching conditional behaviors do not consume the spy's queued implementations.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 你可以通过以下三种方式改变这种行为：
 
@@ -159,7 +178,11 @@ expect(getRole('user@example.com')).toBe('user')
 
 ### `onUnmatched: 'throw'`
 
+<<<<<<< HEAD
 传入 `{ onUnmatched: 'throw' }`，即可在 spy 接收到未注册参数时抛出错误：
+=======
+Pass `{ onUnmatched: 'throw' }` to throw whenever no registered behavior applies to the call, including when matching behaviors have run out of actions:
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
 vi.when(db.findById, { onUnmatched: 'throw' })
@@ -167,7 +190,7 @@ vi.when(db.findById, { onUnmatched: 'throw' })
   .thenResolve({ id: 1, name: 'Ella' })
 
 await expect(db.findById(1)).resolves.toMatchObject({ name: 'Ella' })
-await expect(db.findById(3)).rejects.toThrow(
+expect(() => db.findById(3)).toThrow(
   'vi.when: no behavior defined when called with [3]',
 )
 ```
@@ -194,7 +217,11 @@ test('returns a placeholder for unknown ids', async () => {
 })
 ```
 
+<<<<<<< HEAD
 该函数接收与 spy 相同的参数，其返回值会直接作为 spy 的结果。如果函数抛出错误或返回被 reject 的 Promise，错误会像其他动作产生的错误一样传递给调用方。
+=======
+The function receives the same arguments and `this` value as the spy, and its return value becomes the spy's result. If it throws or returns a rejected promise, that error propagates to the caller.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ### 将非对称匹配器用作兜底 {#asymmetric-matcher-as-catch-all}
 
@@ -210,7 +237,42 @@ vi.when(db.findById)
   .thenReject(new Error('user not found'))
 ```
 
+<<<<<<< HEAD
 ## 断言所有行为均已调用 {#asserting-that-all-behaviors-were-called}
+=======
+## Stacking chains
+
+Multiple `vi.when` chains can be registered on the same spy. Unlike behaviors within a chain, which are matched in registration order, chains are evaluated in reverse registration order: the most recently registered chain is checked first.
+
+If no behavior applies and `onUnmatched` is set to `'passthrough'` (the default), Vitest checks the next older chain. If none of the chains handle the call, the spy falls through to its normal behavior.
+
+```ts
+const spy = vi.fn((_key: string) => 'default')
+
+vi.when(spy)
+  .calledWith('theme')
+  .thenReturn('light')
+  .calledWith('language')
+  .thenReturn('en')
+
+vi.when(spy)
+  .calledWith('theme')
+  .thenReturnOnce('dark')
+
+expect(spy('language')).toBe('en')
+expect(spy('theme')).toBe('dark')
+expect(spy('theme')).toBe('light')
+expect(spy('unknown')).toBe('default')
+```
+
+Each chain maintains its own consumption and exhaustion state. A behavior shadowed by a newer chain is not consumed.
+
+::: warning Unmatched Call Precedence
+The `onUnmatched` option applies to each chain individually. If a newer chain has a custom `onUnmatched` function or is configured to throw, it handles the unmatched call instead of delegating to older chains.
+:::
+
+## Asserting that all behaviors were called
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 要检查所有已注册行为是否都已匹配且其动作均已消耗，可以对 `vi.when` 返回的对象使用 [`toHaveBeenExhausted`](/api/expect#tohavebeenexhausted) 断言：
 
@@ -236,7 +298,7 @@ test('loads both users', async () => {
 AssertionError: expected all behaviors to have been exhausted, but some remain:
 
   calledWith(2)
-    ✗ thenReturn({ id: 2, name: 'Gracie' })  never called
+    ✗ thenResolve({ id: 2, name: 'Gracie' }, { times: 1 })  1 remaining (out of 1)
 ```
 
 ::: warning 注意事项
@@ -249,19 +311,39 @@ AssertionError: expected all behaviors to have been exhausted, but some remain:
 
 `vi.when` 支持 [显式资源管理](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management) 协议。
 
+<<<<<<< HEAD
 使用 `using` 声明行为链，可以将行为限制在当前代码块内，并在执行离开代码块时自动恢复 spy。
+=======
+Declare the chain with `using` to remove its behaviors when execution leaves the block. Disposing of a chain does not reset the spy, clear its call history, restore a previous implementation, or remove behaviors registered by other chains.
+
+This also makes it possible to temporarily override behaviors registered by another `vi.when` chain without having to recreate them afterwards.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
-const spy = vi.fn(() => 'original')
+const spy = vi.fn((_key: string) => 'default')
 
+<<<<<<< HEAD
 test('with mocked behavior', () => {
   using w = vi.when(spy).calledWith('hello').thenReturn('mocked')
   expect(spy('hello')).toBe('mocked')
 }) // ← 在此处恢复
+=======
+vi.when(spy)
+  .calledWith('theme')
+  .thenReturn('light')
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
-test('without mocked behavior', () => {
-  expect(spy('hello')).toBe('original')
-})
+expect(spy('theme')).toBe('light')
+
+{
+  using w = vi.when(spy)
+    .calledWith('theme')
+    .thenReturn('dark')
+
+  expect(spy('theme')).toBe('dark')
+}
+
+expect(spy('theme')).toBe('light')
 ```
 
 ## 相关链接 {#see-also}

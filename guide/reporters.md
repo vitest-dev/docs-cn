@@ -43,7 +43,19 @@ export default defineConfig({
 - 当 Vitest 检测到 AI 编码智能体时使用 [`minimal`](#minimal-reporter)
 - 当 `process.env.GITHUB_ACTIONS === 'true'` 时会额外添加 [`github-actions`](#github-actions-reporter)
 
+<<<<<<< HEAD
 如果你自行配置报告器列表，配置的列表会替换默认列表。如果想保留 Vitest 默认配置的同时添加报告器，请扩展 `configDefaults.reporters`：
+=======
+### Disabling Agent Detection <Version>5.2.0</Version> {#disabling-agent-detection}
+
+Vitest detects an AI coding agent with [`std-env`](https://github.com/unjs/std-env), which recognizes popular agents and the `AI_AGENT` environment variable. Set the `VITEST_NO_AGENT` environment variable to any non-empty value to turn the detection off. Vitest then uses the same defaults as in a normal terminal run:
+
+```bash
+VITEST_NO_AGENT=1 vitest
+```
+
+If you configure your own reporters, the configured list replaces the default list. To add a reporter while keeping Vitest's defaults, extend `configDefaults.reporters`:
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
 import { configDefaults, defineConfig } from 'vitest/config'
@@ -355,9 +367,13 @@ export default defineConfig({
 
 ### JUnit 报告器 {#junit-reporter}
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 以 JUnit XML 格式输出测试结果报告。A test that failed with [seeds](/guide/seeded-tests#seeds-in-reports) also has the seeds and a replay command.报告默认写入 `.vitest/junit/output.xml`。如果要更改输出位置，请使用 [`outputFile`](/config/outputfile) 配置项或报告器自身的 `outputFile` 选项。如果要改为输出到终端，请启用报告器的 [`stdout`](#reporter-output) 选项。
+=======
+Outputs a report of the test results in JUnit XML format. By default it is written to `.vitest/junit/output.xml`. To write it elsewhere, use the [`outputFile`](/config/outputfile) configuration option or the reporter's own `outputFile` option. To print it to the terminal instead, set the reporter's [`stdout`](#reporter-output) option.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 :::code-group
 
@@ -393,7 +409,34 @@ AssertionError: expected 5 to be 4 // Object.is equality
 </testsuites>
 ```
 
+<<<<<<< HEAD
 输出的 XML 包含嵌套的 `testsuites` → `testsuite` → `testcase` 标签。你可以通过以下选项自定义报告器的行为：
+=======
+A test that failed with [seeds](/guide/seeded-tests/failed-seeds) has a `vitest.seed` property for each failed seed, and the seed details at the end of its first `<failure>`. The test suite has the seed of the run in `vitest.runSeed`. A shortened example:
+
+```xml
+<testsuite name="src/queue.test.ts" tests="1" failures="1" errors="0" skipped="0">
+    <properties>
+        <property name="vitest.runSeed" value="0">
+        </property>
+    </properties>
+    <testcase classname="src/queue.test.ts" name="the queue keeps every job">
+        <properties>
+            <property name="vitest.seed" value="46f01f11a800ae42">
+            </property>
+        </properties>
+        <failure message="expected [ 63 ] to deeply equal [ 575, 63 ]" type="AssertionError">
+AssertionError: expected [ 63 ] to deeply equal [ 575, 63 ]
+
+     Failed  71 of 100 runs
+     Replay  vitest run src/queue.test.ts -t &apos;^the queue keeps every job$&apos; --seed 0 --replay-seed 46f01f11a800ae42
+        </failure>
+    </testcase>
+</testsuite>
+```
+
+The output XML contains nested `testsuites` → `testsuite` → `testcase` tags. You can customize the reporter's behaviour with the following options:
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 | 选项                   | 描述                                                                      | 默认值                     |
 | ---------------------- | ------------------------------------------------------------------------- | -------------------------- |
@@ -466,11 +509,15 @@ export default defineConfig({
 
 输出的 XML 包含嵌套的 `testsuites` 和 `testcase` 标记。你可以使用环境变量 `VITEST_JUNIT_SUITE_NAME` 和 `VITEST_JUNIT_CLASSNAME` 分别配置它们的名称和类名属性。
 
+<<<<<<< HEAD
 ### JSON 报告器 {#json-reporter}
 
 <!-- TODO: translation -->
 
 以兼容 Jest `--json` 选项的 JSON 格式生成测试结果报告。A test that failed with [seeds](/guide/seeded-tests#seeds-in-reports) also has `failedSeeds`.报告默认写入 `.vitest/json/output.json`。如果要更改输出位置，请使用 [`outputFile`](/config/outputfile) 配置项或报告器自身的 `outputFile` 选项。如果要改为输出到终端，请启用报告器的 [`stdout`](#reporter-output) 选项。
+=======
+Generates a report of the test results in a JSON format compatible with Jest's `--json` option. By default it is written to `.vitest/json/output.json`. To write it elsewhere, use the [`outputFile`](/config/outputfile) configuration option or the reporter's own `outputFile` option. To print it to the terminal instead, set the reporter's [`stdout`](#reporter-output) option.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 :::code-group
 
@@ -535,7 +582,33 @@ JSON 报告示例:
 自 Vitest 3 起，如果启用了代码覆盖率功能，JSON 报告器会在 `coverageMap` 中包含覆盖率信息。
 :::
 
+<<<<<<< HEAD
 每个断言结果中的 `meta` 字段可以通过 `filterMeta` 报告器选项进行过滤。它接收每个字段的键和值，并应返回 false 以便将该字段从报告中排除：
+=======
+The report has the seed of the run in `runSeed`. A test that failed with [seeds](/guide/seeded-tests/failed-seeds) has a `failedSeeds` list in its assertion result, with one entry for each failed seed:
+
+```json
+{
+  "seed": "46f01f11a800ae42",
+  "repeatIndex": 0,
+  "runs": 2,
+  "reproducedRuns": 2,
+  "command": "vitest run src/queue.test.ts -t '^the queue keeps every job$' --seed 0 --replay-seed 46f01f11a800ae42",
+  "failureIndex": 0
+}
+```
+
+| Field                       | Meaning                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| `seed`                      | The failed seed                                                                           |
+| `repeatIndex`               | The index of the repeat that used the seed                                                |
+| `runs`, `reproducedRuns`    | The count of runs of the seed, and the count of runs that failed with the same error      |
+| `command`                   | The replay command                                                                        |
+| `failureIndex`              | The index of the error in `failureMessages`                                               |
+| `tape`, `example`, `shrink` | The shrunk input and the numbers of [shrinking](/guide/seeded-tests/shrinking), if it ran |
+
+The `meta` field in each assertion result can be filtered via the `filterMeta` reporter option. It receives the key and value of each field and should return a falsy value to exclude the field from the report:
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 ```ts
 export default defineConfig({
@@ -574,9 +647,13 @@ export default defineConfig({
 
 ### TAP 报告器 {#tap-reporter}
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 按照 [Test Anything Protocol](https://testanything.org/)（TAP）输出报告。A test that failed with [seeds](/guide/seeded-tests#seeds-in-reports) also has comments with the seeds and a replay command.
+=======
+Outputs a report following [Test Anything Protocol](https://testanything.org/) (TAP).
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 :::code-group
 
@@ -617,7 +694,18 @@ not ok 1 - __tests__/test-file-1.test.ts # time=14.00ms {
 }
 ```
 
+<<<<<<< HEAD
 ### TAP 扁平报告器 {#tap-flat-reporter}
+=======
+A test that failed with [seeds](/guide/seeded-tests/failed-seeds) has comments with the seed details after its error:
+
+```bash
+        # failed: 71 of 100 runs
+        # replay: vitest run src/queue.test.ts -t '^the queue keeps every job$' --seed 0 --replay-seed 46f01f11a800ae42
+```
+
+### TAP Flat Reporter
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 输出 TAP 扁平报告。与 `TAP Reporter` 一样，测试结果的格式遵循 TAP 标准，但测试套件的格式是扁平列表，而不是嵌套层次结构。
 
@@ -710,9 +798,13 @@ export default defineConfig({
 })
 ```
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 The GitHub Actions reporter automatically generates a [Job Summary](https://github.blog/news-insights/product-news/supercharging-github-actions-with-job-summaries/) with an overview of your test results. The summary includes test file and test case statistics and the run seed, highlights flaky tests that required retries, and lists the replay commands of tests that failed with [seeds](/guide/seeded-tests#seeds-in-reports).
+=======
+The GitHub Actions reporter automatically generates a [Job Summary](https://github.blog/news-insights/product-news/supercharging-github-actions-with-job-summaries/) with an overview of your test results. The summary includes test file and test case statistics and the run seed, highlights flaky tests that required retries, and lists the replay commands of tests that failed with [seeds](/guide/seeded-tests/failed-seeds#seeds-in-reports).
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 <img alt="GitHub Actions 任务摘要" img-dark src="/github-actions-job-summary-dark.png">
 <img alt="GitHub Actions 任务摘要" img-light src="/github-actions-job-summary-light.png">

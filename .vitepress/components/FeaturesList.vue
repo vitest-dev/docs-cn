@@ -43,6 +43,7 @@ import ListItem from './ListItem.vue'
       <a target="_blank" href="https://jestjs.io/zh-Hans/docs/expect" rel="noopener noreferrer"
         >Jest expect</a
       >
+<<<<<<< HEAD
       API
     </ListItem>
     <ListItem> 兼容 Jest 对象模拟 </ListItem>
@@ -51,6 +52,17 @@ import ListItem from './ListItem.vue'
       <a target="_blank" href="https://github.com/jsdom/jsdom" rel="noopener noreferrer">jsdom</a>
       或
       <a target="_blank" href="https://github.com/capricorn86/happy-dom" rel="noopener noreferrer"
+=======
+      compatible APIs</ListItem
+    >
+    <ListItem>Jest-compatible mocking</ListItem>
+    <ListItem
+      ><a href="/guide/seeded-tests/">Seeded tests</a> with reproducible random inputs and shrinking
+      of failed inputs</ListItem
+    >
+    <ListItem
+      ><a target="_blank" href="https://github.com/capricorn86/happy-dom" rel="noopener noreferrer"
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
         >happy-dom</a
       >
       模拟 DOM
