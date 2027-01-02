@@ -3,9 +3,13 @@ title: fakeRandom | Config
 outline: deep
 ---
 
+<<<<<<< HEAD
 <!-- TODO: translation -->
 
 # fakeRandom <Experimental /> <Version type="experimental">5.2.0</Version> {#fakerandom}
+=======
+# fakeRandom <Version>5.2.0</Version> {#fakerandom}
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 - **Type:** `{ enableGlobally?: boolean }`
 
@@ -39,7 +43,7 @@ A module keeps the functions that it found when it loaded. So a module that kept
 This option cannot be used together with [`restoreRandom`](/config/restorerandom).
 
 ::: warning
-On Node.js 22 and in browser mode, Vitest doesn't know which [concurrent test](/api/test#test-concurrent) calls the functions, so the fake functions throw an error in concurrent tests and suites. Use [`context.random`](/guide/test-context#random) in concurrent tests there, or run a concurrent test with the real functions with the [`fakeRandom: false`](/api/test#fakerandom) test option. On Node.js 24 and later, each concurrent test gets its own values.
+On Node.js 22 and in browser mode, Vitest doesn't know which [concurrent test](/api/test#test-concurrent) calls the functions, so the fake functions throw an error in concurrent tests and suites. Use [`context.random`](/guide/test-context#random) in concurrent tests there, or run a concurrent test with the real functions with the [`fakeRandom: false`](/api/test#fakerandom) test option. On Node.js 24 and later, each concurrent test gets its own values. See [Concurrent Tests](/guide/test-context#concurrent-tests).
 
 Hooks that run at the same time (see [`sequence.hooks`](/config/sequence#sequence-hooks)) share the values of their test, so the fake functions throw an error in them on every Node.js version.
 :::

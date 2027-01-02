@@ -5,6 +5,7 @@ outline: deep
 
 # experimental
 
+<<<<<<< HEAD
 ## experimental.importDurations <Version type="experimental">4.1.0</Version> {#experimental-importdurations}
 
 ::: tip 功能反馈
@@ -103,6 +104,8 @@ vitest --experimental.importDurations.failOnDanger
 [UI 模式](/guide/ui#import-breakdown) 会在至少一个文件的加载时间超过 `danger` 阈值时，自动显示导入耗时分析。
 :::
 
+=======
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 ## experimental.viteModuleRunner <Version type="experimental">4.1.0</Version> {#experimental-vitemodulerunner}
 
 ::: tip 反馈
@@ -408,6 +411,8 @@ export default defineConfig({
 
 <<< ./snippets/trace-timeline-failure.ansi [Error report]
 
+A step that was still running when the attempt ended shows `>` before its duration, such as `>160ms`, because it ran at least that long. When the test times out, the timeline also shows a `test timed out` row at the time the timeout fired. This time can be later than the test timeout when synchronous code blocks the event loop.
+
 Steps are reported only for failed attempts, so the option adds almost no overhead to passing tests.
 
 <!-- TODO: translation -->
@@ -429,6 +434,7 @@ This option has no effect in browser mode, which prints the same timeline with [
 
 如果你不使用这些特性，可禁用此功能以提升性能。
 
+<<<<<<< HEAD
 ## experimental.preParse <Version type="experimental">4.1.3</Version> {#experimental-preparse}
 
 - **类型:** `boolean`
@@ -463,6 +469,8 @@ test('my test', { tags }, () => {})
 
 :::
 
+=======
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 ## experimental.diagnostics <Version type="experimental">5.0.0</Version> {#experimental-diagnostics}
 
 - **Type:**
@@ -495,6 +503,12 @@ interface DiagnosticsOptions {
    * @default true
    */
   transform?: boolean
+  /**
+   * Hint when `.only`, `testNamePattern` or `tagsFilter` is used and
+   * `preParse` would avoid running files without matching tests.
+   * @default true
+   */
+  preParse?: boolean
 }
 ```
 
@@ -517,7 +531,7 @@ To measure the impact of a configuration change instead of estimating it, run [`
 - **Type:** `boolean`
 - **Default:** `true`
 
-Hint when `isolate: true` spends a significant amount of time spawning a fresh worker (and re-creating the environment) for every test file, estimating how much `isolate: false` could save. Reused workers also keep evaluated modules alive, so files stop re-evaluating the module graph they share. Per-module evaluation times are only collected when [`experimental.importDurations`](#experimental-importdurations) is enabled; without it the estimate counts the worker startups alone and is reported as a lower bound ("at least").
+Hint when `isolate: true` spends a significant amount of time spawning a fresh worker (and re-creating the environment) for every test file, estimating how much `isolate: false` could save. Reused workers also keep evaluated modules alive, so files stop re-evaluating the module graph they share. Per-module evaluation times are only collected when [`importDurations`](/config/importdurations) is enabled; without it the estimate counts the worker startups alone and is reported as a lower bound ("at least").
 
 ### experimental.diagnostics.environment {#experimental-diagnostics-environment}
 
@@ -545,3 +559,18 @@ Import  837 modules were evaluated 16740 times · 15.69s total, 64% of tracked t
 - **Default:** `true`
 
 Hint when transforming modules dominates the run. Without a persistent cache every `vitest run` transforms the whole module graph from scratch; [`fsModuleCache`](/config/fsmodulecache) stores the results on disk so repeated runs skip them. The hint estimates the time the next run would save. On CI the hint includes a note that the cache directory must be persisted between runs for the cache to take effect.
+
+### experimental.diagnostics.preParse {#experimental-diagnostics-preparse}
+
+- **Type:** `boolean`
+- **Default:** `true`
+
+Hint when [`.only`](/api/test#test-only), [`-t`](/config/testnamepattern) or [`--tags-filter`](/guide/test-tags#syntax) is used, but Vitest spent a significant amount of time running test files that have no matching tests. [`preParse`](/config/preparse) skips such files without running them. In watch mode, the hint is printed only after the initial run.
+
+```
+Pre-parse  38 of 40 test files have no tests matching -t
+           ~4.20s faster with --preParse — skips these files without running them
+           learn more: https://vitest.dev/config/preparse
+```
+
+The hint is not printed if `preParse` is set explicitly, even to `false`. To disable only this hint, set `experimental.diagnostics.preParse` to `false`.

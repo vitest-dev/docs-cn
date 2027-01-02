@@ -155,7 +155,11 @@ export default defineConfig({
 
 否则快照中会出现大量转义的 `"` 字符。
 
+<<<<<<< HEAD
 ## 自定义快照匹配器 <Experimental /> <Version>4.1.3</Version> {#custom-snapshot-matcher}
+=======
+## Custom Snapshot Matchers <Version>4.1.3</Version> {#custom-snapshot-matcher}
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 Jest 从 `jest-snapshot` 导入快照组合函数。在 Vitest 中，请改用 `vitest` 中的 `Snapshots`：
 

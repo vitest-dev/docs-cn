@@ -161,11 +161,38 @@ NODE_COMPILE_CACHE=node_modules/.cache/node-compile-cache vitest
 
 <!-- TODO: translation -->
 
-On Linux, if you do not set `NODE_COMPILE_CACHE`, Vitest turns on a temporary compile cache for isolated `forks` workers when a project runs at least 10 times as many test files as [`maxWorkers`](/config/maxworkers). Each test file runs in a new process, so later processes reuse the code that earlier processes compiled. Vitest deletes this cache when it exits. Set `NODE_DISABLE_COMPILE_CACHE=1` to turn it off. On macOS and Windows, writing many small cache files can make a run slower, so Vitest does not do this there.
+On Linux, if you do not set `NODE_COMPILE_CACHE`, Vitest turns on a temporary compile cache for isolated `forks` workers (and isolated `threads` workers on Node.js 26.8 and later) when a project runs at least 10 times as many test files as [`maxWorkers`](/config/maxworkers). Each test file runs in a fresh worker, so later workers reuse the code that earlier workers compiled. Vitest deletes this cache when it exits. Set `NODE_DISABLE_COMPILE_CACHE=1` to turn it off. On macOS and Windows, reading and writing many small cache files can make a run slower, so Vitest does not do this there.
 
 请注意，启用 `v8` 覆盖率 provider 后，Vitest 会自动禁用 worker 中的编译缓存。这是因为 V8 序列化缓存脚本时不会保留精确覆盖率所需的源码位置信息。
 
+<<<<<<< HEAD
 ## 运行池 {#pool}
+=======
+## Full Bundle Mode <Version type="experimental">5.2.0</Version> <Experimental /> {#full-bundle-mode}
+
+By default, Vite transforms and serves every module separately. With Vite 8.4.4 or newer, Vitest can run tests from a bundle instead:
+
+```ts [vitest.config.ts]
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  // browser mode, `jsdom` and `happy-dom`
+  experimental: { bundledDev: true },
+  // `node` and `edge-runtime`
+  environments: {
+    ssr: { isBundled: true },
+  },
+})
+```
+
+This mode has several limitations:
+
+- Files that are added while Vitest is running in watch mode are not supported. Restart Vitest to run new test files.
+- [Module mocking](/guide/mocking/modules) is not supported. This includes `vi.mock`, `vi.importActual`, `vi.resetModules` and `vi.spyOn` on a module namespace.
+- A syntax error in one file fails the whole bundle, so no tests run until it is fixed.
+
+## Pool
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 默认情况下，Vitest 在 `pool: 'forks'` 中运行测试。虽然 `'forks'` 池更适合解决兼容性问题（[hanging process](/guide/common-errors#failed-to-terminate-worker) 和 [segfaults](/guide/common-errors#segfaults-and-native-code-errors)），但在较大的项目中，它可能比 `pool: 'threads'` 稍慢。
 

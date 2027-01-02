@@ -100,6 +100,7 @@ export default defineConfig({
 ::: warning
 使用 `singleFile` 时，有两点需要注意：
 
+<<<<<<< HEAD
 - 所有内容都嵌入同一个文件，可能导致文件体积很大，打开缓慢、占用大量内存，或超出测试产物查看器和静态托管服务的文件大小限制。
 - 覆盖率 HTML 报告不会内联，仍以独立文件保存。
 
@@ -107,6 +108,31 @@ export default defineConfig({
 :::
 
 ### 查看 CI 中的报告 {#view-reports-from-ci}
+=======
+- The file can grow very large because everything is embedded inline. It can be slow to open, memory-hungry, or exceed the size limits of artifact viewers and static hosts.
+- The coverage report is embedded only when the coverage `html` reporter also uses `singleFile`. Otherwise it is copied into `<outputDir>/coverage` as separate files.
+
+Prefer the default multi-file report when the suite has many or large attachments.
+:::
+
+To include the coverage report in the same file, enable `singleFile` on the coverage `html` reporter as well:
+
+```ts [vitest.config.ts]
+export default defineConfig({
+  test: {
+    reporters: [
+      ['html', { singleFile: true }],
+    ],
+    coverage: {
+      enabled: true,
+      reporter: [['html', { singleFile: true }]],
+    },
+  },
+})
+```
+
+### View Reports from CI
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 使用 GitHub Actions 等 CI 平台时，可以将报告的输出目录作为测试产物上传，方便后续查看：
 
@@ -152,7 +178,7 @@ Vitest UI 和 HTML 报告都支持显示覆盖率结果。配置和使用方法�
 
 ## Seeds {#seeds}
 
-The dashboard shows the run seed. The report of a test that failed with [seeds](/guide/seeded-tests) shows the seed details below each error, and a button that copies the replay command. The trace view shows the seed of the selected attempt. The Live UI and HTML reports show the same seeds as the terminal.
+The dashboard shows the run seed. The report of a test that failed with [seeds](/guide/seeded-tests/) shows the seed details below each error, and a button that copies the replay command. The trace view shows the seed of the selected attempt. The Live UI and HTML reports show the same seeds as the terminal.
 
 ## 模块图 {#module-graph}
 
@@ -200,15 +226,31 @@ The dashboard shows the run seed. The report of a test that failed with [seeds](
 <img alt="The module info view for an external module" img-light src="/ui/light-module-info-external.png">
 <img alt="The module info view for an external module" img-dark src="/ui/dark-module-info-external.png">
 
+<<<<<<< HEAD
 如果模块是内联的，你将看到另外三个窗口：
 
 - 源代码：模块未更改的源代码
 - 转换后：Vitest 使用 Vite 的 [ModuleRunner](https://cn.vite.dev/guide/api-environment-runtimes#modulerunner) 执行的转换后代码
 - Source Map (v3)：源码映射关系
+=======
+If the module was inlined, you will see two windows side by side:
+
+- Source: unchanged source code of the module
+- Transformed: the transformed code that Vitest executes using Vite's [module runner](https://vite.dev/guide/api-environment-runtimes#modulerunner)
+
+If the module has a source map, the "Source map" button in the header switches both windows to a source map preview. Hover over a piece of code in either window to highlight the code it maps to in the other one, or click it to keep the mapping selected. Click the button again to return to the normal view.
+
+<img alt="The source map preview in the module info view" img-light src="/ui/light-module-info-source-map.png">
+<img alt="The source map preview in the module info view" img-dark src="/ui/dark-module-info-source-map.png">
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 "Source" 窗口中的所有静态导入显示当前模块评估它们的总耗时。如果导入已在模块图中被评估过，它将显示 `0ms`，因为此时已被缓存。
 
+<<<<<<< HEAD
 如果某个模块的加载时间超过 [`danger` 阈值](/config/experimental#experimental-importdurations-thresholds)（默认：500ms），耗时将以红色显示。如果超过 [`warn` 阈值](/config/experimental#experimental-importdurations-thresholds)（默认：100ms），耗时将以橙色显示。
+=======
+If the module took longer than the [`danger` threshold](/config/importdurations#importdurations-thresholds) (default: 500ms) to load, the time will be displayed in red. If the module took longer than the [`warn` threshold](/config/importdurations#importdurations-thresholds) (default: 100ms), the time will be displayed in orange.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 你可以点击导入源代码跳转到该模块并进一步遍历图表（注意下面的 `./support/assertions/index.ts`）。
 
@@ -225,16 +267,24 @@ The dashboard shows the run seed. The report of a test that failed with [seeds](
 <img alt="The module info view for an internal module" img-dark src="/ui/dark-module-info-shadow.png">
 
 ::: tip
+<<<<<<< HEAD
 如果你正在基于 Vitest 开发自定义集成，可以使用 [`vitest.experimental_getSourceModuleDiagnostic`](/api/advanced/vitest#getsourcemodulediagnostic) 来检索此信息。
+=======
+If you are developing a custom integration on top of Vitest, you can use [`vitest.getSourceModuleDiagnostic`](/api/advanced/vitest#getsourcemodulediagnostic) to retrieve this information.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 :::
 
 ### 导入耗时分析 {#import-breakdown}
 
+<<<<<<< HEAD
 ::: tip 功能反馈
 请将关于此功能反馈提交至 [GitHub Discussion](https://github.com/vitest-dev/vitest/discussions/9224)。
 :::
 
 模块依赖图标签还提供了导入耗时分析功能，默认显示加载耗时最长的前 10 个模块列表（按总耗时排序）。
+=======
+The Module Graph tab also provides an Import Breakdown with a list of modules that take the longest time to load (top 10 by default), sorted by Total Time.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
 
 <img alt="Import breakdown with a list of top 10 modules that take the longest time to load" img-light src="/ui/light-import-breakdown.png">
 <img alt="Import breakdown with a list of top 10 modules that take the longest time to load" img-dark src="/ui/dark-import-breakdown.png">
@@ -243,6 +293,12 @@ The dashboard shows the run seed. The report of a test that failed with [seeds](
 
 分析列表包含自用耗时、总耗时以及相对于加载整个测试文件所花费时间的百分比。
 
+<<<<<<< HEAD
 当存在至少一个文件加载时间超过 [`danger` 阈值](/config/experimental#experimental-importdurations-thresholds)（默认值：500 毫秒）时，“显示导入耗时分析” 图标将呈现红色；如果存在至少一个文件加载时间超过 [`warn` 阈值](/config/experimental#experimental-importdurations-thresholds)（默认值：100 毫秒），则图标显示为橙色。
 
 你可以使用 [`experimental.importDurations.limit`](/config/experimental#experimental-importdurationslimit) 配置项控制显示的导入项数量上限。
+=======
+The "Show Import Breakdown" icon will have a red color if there is at least one file that took longer than the [`danger` threshold](/config/importdurations#importdurations-thresholds) (default: 500ms) to load, and it will be orange if there is at least one file that took longer than the [`warn` threshold](/config/importdurations#importdurations-thresholds) (default: 100ms).
+
+You can use [`importDurations.limit`](/config/importdurations#importdurations-limit) to control the number of imports displayed.
+>>>>>>> c82e108511c1cde725d95cf9a338261892531758
